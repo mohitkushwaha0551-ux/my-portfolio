@@ -1,21 +1,199 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Automate repeatable Linux administration with inventories, modules, playbooks, roles and secure variables."><meta name="theme-color" content="#07111f"><title>Ansible Automation | Cybertech Learning</title>
-<link rel="icon" href="../assets/images/favicon.svg"><link rel="stylesheet" href="../assets/css/style.css"></head>
+<meta name="description" content="Learn Ansible from zero with 100 simple, runnable examples: Linux and SSH, playbooks, backup, server setup, network, security, web, database, roles and patching."><meta name="theme-color" content="#0a0b1e"><title>Ansible Automation | Cybertech Learning</title>
+<link rel="icon" href="../assets/images/favicon.svg">
+<style>
+:root{--bg:#0a0b1e;--card:#12142e;--tx:#eaf0ff;--mu:#a9b2d6;--ln:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 85% -5%,#3b1d6e66,transparent),radial-gradient(800px 500px at -5% 25%,#0b4f6c66,transparent),var(--bg)}
+a{color:inherit;text-decoration:none}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:#0a0b1eee;backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a855f7,#f43f5e);font-size:.9rem;color:#fff}
+.brand b{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{display:block;font-size:.62rem;color:var(--mu);font-weight:500}
+.main-nav{display:flex;gap:6px}.main-nav a{padding:8px 14px;border-radius:99px;color:var(--mu);font-size:.95rem}.main-nav a:hover{color:#fff;background:#ffffff14}
+.main-nav .nav-cta{color:#fff;font-weight:600;background:linear-gradient(90deg,#06b6d4,#a855f7)}
+.menu-toggle{display:none;background:none;border:1px solid var(--ln);color:#fff;border-radius:10px;font-size:1.2rem;padding:6px 12px}
+.page-hero{padding:50px 5vw 36px;border-bottom:1px solid var(--ln)}.page-hero-inner{max-width:1200px;margin:auto}
+.back-link{color:var(--mu);font-size:.9rem}.eyebrow{display:inline-block;margin:16px 0 8px;padding:4px 14px;border-radius:99px;font-size:.85rem;font-weight:600;color:#67e8f9;background:#06b6d422;border:1px solid #06b6d455}
+.title-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.course-icon{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#f43f5e,#f59e0b);box-shadow:0 10px 40px #f43f5e55}
+h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#67e8f9,#c084fc,#fb7185,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title-row p{margin:8px 0 0;max-width:740px;color:var(--mu);font-size:1.1rem}
+.page-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.page-meta span{padding:6px 14px;border-radius:10px;background:#ffffff10;border:1px solid var(--ln);font-size:.9rem}
+.content-layout{max-width:1200px;margin:auto;padding:32px 5vw 60px;display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start}
+.side{position:sticky;top:88px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--ln)}
+.side h3{margin:0 0 10px}.toc{display:grid;gap:2px;max-height:65vh;overflow:auto}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:.9rem;color:var(--mu)}.toc a:hover{background:#ffffff12;color:#fff}.toc i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.side-link{display:block;margin-top:14px;color:#67e8f9;font-weight:600}
+.howto{margin-bottom:22px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#0e749044,#6d28d944);border:1px solid var(--ln)}
+.howto h2{margin:0 0 6px}.howto p{margin:6px 0;color:#d5def8}
+.module{margin-bottom:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card) 60%);scroll-margin-top:90px}
+.module summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none}.module summary::-webkit-details-marker{display:none}
+.module-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;font-size:1.5rem;background:var(--c)}
+.module-title{flex:1;font-size:1.2rem;font-weight:700}.module-count{font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.chevron{font-size:1.3rem;color:var(--c);transition:transform .2s}.module[open] .chevron{transform:rotate(45deg)}
+.module-body{padding:0 18px 20px}.module-intro{margin:0 0 14px;color:var(--mu)}
+.topic{margin-bottom:12px;padding:14px 16px;border-radius:14px;background:#ffffff0a;border-left:4px solid var(--c)}
+.topic h4{margin:0 0 4px;font-size:1.05rem}.topic h4 span{display:inline-block;min-width:34px;margin-right:6px;padding:0 8px;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.85rem;text-align:center}
+.topic p{margin:0 0 10px;color:#cfd8f6}
+.code{position:relative}.code pre{margin:0;padding:14px;border-radius:10px;background:#05060f;border:1px solid var(--ln);overflow-x:auto;font-size:.84rem;line-height:1.55;color:#d8e2ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;top:6px;right:6px;cursor:pointer;font-size:.75rem;padding:3px 10px;border-radius:8px;border:1px solid var(--ln);background:#ffffff18;color:#fff}.copy:hover{background:var(--c);color:#0a0b1e}
+.next-step{margin-top:26px;padding:28px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#0e7490aa,#6d28d9aa,#be123caa);border:1px solid var(--ln)}
+.next-step h3{margin:0 0 6px;font-size:1.5rem}.button{display:inline-block;margin-top:8px;padding:12px 26px;border-radius:99px;font-weight:700;color:#0a0b1e;background:linear-gradient(90deg,#fde047,#fb923c)}
+.footer{padding:40px 5vw 24px;border-top:1px solid var(--ln);background:#070817}.footer-top{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer p{color:var(--mu);max-width:420px;font-size:.92rem}.footer h4{margin:0 0 10px;color:#67e8f9}.footer-top a:not(.brand){display:block;color:var(--mu);padding:3px 0}.footer-top a:not(.brand):hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mu);font-size:.85rem}
+@media(max-width:900px){.content-layout,.footer-top{grid-template-columns:1fr}.side{position:static}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:5vw;right:5vw;top:64px;flex-direction:column;padding:12px;border-radius:16px;background:#12142e;border:1px solid var(--ln)}.main-nav.open{display:flex}.module-count{display:none}}
+</style></head>
 <body id="top">
 <header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
+  <a class="brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning <span>↗</span></a></nav>
+  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning ↗</a></nav>
 </header><main>
-<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><span class="eyebrow">YAML • Playbooks • Roles</span><div class="course-title-row"><span class="course-icon large">✳</span><div><h1>Ansible Automation</h1><p>Automate repeatable Linux administration with inventories, modules, playbooks, roles and secure variables.</p></div></div><div class="page-meta"><span>◈ Beginner → Advanced</span><span>▤ 5 modules</span><span>✓ Self-paced curriculum</span></div></div></section>
-<section class="content-layout"><aside class="course-sidebar"><div class="sidebar-sticky"><span class="eyebrow">IN THIS PATH</span><h3>Curriculum</h3><p>Open a module to explore its topics.</p><div class="progress-box"><div class="progress-head"><span>My topic progress</span><b class="progress-value">0%</b></div><div class="progress-track"><i class="progress-fill"></i></div><small>Progress is saved in this browser.</small></div><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
-<div class="curriculum"><div class="curriculum-head"><div><span class="eyebrow">STRUCTURED CURRICULUM</span><h2>Learn step by step.</h2></div><button class="outline-button mark-all">Mark all topics complete</button></div><details class="module" open><summary><span class="module-num">01</span><span class="module-title">Automation Fundamentals</span><span class="module-count">6 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Why configuration management matters</li><li>Ansible architecture: control node and managed nodes</li><li>Agentless operation and SSH/WinRM concepts</li><li>Control node prerequisites and supported platforms</li><li>Install Ansible and verify the version</li><li>Configure SSH keys and privilege escalation</li></ul></div></details><details class="module" open><summary><span class="module-num">02</span><span class="module-title">Inventory &amp; Ad-hoc Commands</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>INI and YAML inventory formats</li><li>Host groups, child groups and variables</li><li>Inventory validation and host patterns</li><li>ansible.cfg configuration precedence</li><li>ansible ping and setup modules</li><li>Ad-hoc commands with -m and -a</li><li>command, shell, copy, file, user, group and package modules</li><li>service, systemd, debug and gather_facts</li></ul></div></details><details class="module" open><summary><span class="module-num">03</span><span class="module-title">Playbooks &amp; YAML</span><span class="module-count">10 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>YAML syntax, indentation and data types</li><li>Playbook structure: hosts, become, vars and tasks</li><li>Task names and module arguments</li><li>Variables, facts and registered results</li><li>Conditionals with when</li><li>Loops with loop and loop_control</li><li>Handlers and notify</li><li>Templates with Jinja2</li><li>Blocks, error handling and tags</li><li>Check mode, diff mode and idempotency</li></ul></div></details><details class="module" open><summary><span class="module-num">04</span><span class="module-title">Roles, Vault &amp; Collections</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Role directory structure and defaults</li><li>Create reusable roles</li><li>Role dependencies and metadata</li><li>Ansible Galaxy and collections</li><li>Encrypt secrets with Ansible Vault</li><li>Vault IDs and safe secret handling</li><li>Dynamic inventories and plugins</li><li>Linting, syntax checks and troubleshooting</li></ul></div></details><details class="module" open><summary><span class="module-num">05</span><span class="module-title">Enterprise Automation Projects</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Provision standard Linux users and groups</li><li>Deploy and configure Nginx or Apache</li><li>Manage packages and service states across hosts</li><li>Configure SSH and firewall consistently</li><li>Template configuration files per environment</li><li>Patch orchestration with maintenance windows</li><li>Collect system facts and generate reports</li><li>Build a reusable server baseline role</li></ul></div></details>
-<div class="next-step"><span class="eyebrow">KEEP BUILDING</span><h3>Knowledge becomes skill through practice.</h3><p>Set up a disposable lab, make one change at a time, verify the outcome and document your findings.</p><a class="button button-primary" href="../courses/labs.html">Open practical labs ↗</a></div>
+<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><br><span class="eyebrow">Linux • SSH • Playbooks • Backup • Network • Security</span><div class="title-row"><span class="course-icon">✳</span><div><h1>Ansible Automation</h1><p>Ansible is a robot helper for servers. You write the job once, and it does the same job on 1 or 1000 servers. Learn it from zero with 100 simple examples that you can copy and run.</p></div></div><div class="page-meta"><span>◈ Zero → Advanced</span><span>▤ 10 modules</span><span>⌨ 100 topics with code</span><span>✓ Self-paced</span></div></div></section>
+<section class="content-layout"><aside><div class="side"><h3>Modules</h3><nav class="toc" id="toc"></nav><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
+<div class="curriculum">
+<div class="howto"><h2>How to run the examples</h2>
+<p><b>1.</b> Make two or three practice Linux machines (VMs or cloud). Never test on a live server.</p>
+<p><b>2.</b> Most examples below are <b>tasks</b>. Paste the task under <code>tasks:</code> in this starter file called <code>test.yml</code>:</p>
+<div class="code"><pre><code>- hosts: all
+  become: true
+  tasks:
+    # paste one example task here</code></pre></div>
+<p><b>3.</b> Run it. Use <code>--check</code> first to see what would change, without changing anything:</p>
+<div class="code"><pre><code>ansible-playbook -i inventory.ini test.yml --check
+ansible-playbook -i inventory.ini test.yml</code></pre></div>
+<p>Examples that start with <code>ansible</code>, <code>ssh</code> or another command are typed directly in the terminal. Examples for Red Hat family use dnf; for Ubuntu use apt where it is noted.</p></div>
+<div id="modules"></div>
+<div class="next-step"><h3>Practice makes you a server engineer.</h3><p>Change one thing at a time, check the result, and write down what you learned.</p><a class="button" href="../courses/labs.html">Open practical labs ↗</a></div>
 </div></section></main>
 <footer class="footer">
- <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
- <div><h4>Explore</h4><a href="courses/linux.html">Linux & RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
+ <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
+ <div><h4>Explore</h4><a href="courses/linux.html">Linux &amp; RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
  <div><h4>Resources</h4><a href="courses/labs.html">Practical labs</a><a href="courses/docs.html">Documentation</a><a href="about.html">About the platform</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
  <div class="footer-bottom"><span>© <span id="year"></span> Cybertech Learning</span><span>Built for learning • No paid course claims</span><a href="#top">Back to top ↑</a></div>
-</footer><script src="../assets/js/config.js"></script><script src="../assets/js/app.js"></script></body></html>
+</footer>
+<script>
+/* Each line = Title § Simple explanation § Code (¶ = new line) */
+var M=[
+["🐧","#22d3ee","Linux & SSH Basics","Ansible talks to servers using SSH, so learn these basics first.",`What is a server§A server is a computer that stays on all day and gives a service, like a shop that never closes.§hostnamectl
+Linux commands§Commands are typed instructions. ls shows files, pwd shows where you are, whoami shows who you are.§ls -l /etc ; pwd ; whoami
+Users and groups§A user is a person account. A group is a team of users who share the same rights.§sudo useradd -m ravi ; id ravi
+File permissions§r=4 (read), w=2 (write), x=1 (run). 640 means owner read+write, group read, others nothing.§chmod 640 notes.txt ; ls -l notes.txt
+sudo§sudo lets a normal user borrow admin power for one command, like a key you use and return.§sudo systemctl status sshd
+What is SSH§SSH is a safe, locked tunnel to log in to another computer over the network. Default port is 22.§ssh admin@192.168.1.10
+SSH keys§A key pair has two parts. The private key is your house key (keep secret). The public key is the lock you put on the server.§ssh-keygen -t ed25519 -C "ansible-control"
+Copy key to server§This puts your public lock on the server, so you can log in without typing a password.§ssh-copy-id admin@192.168.1.10
+SSH config file§Give servers short nicknames. Put this in ~/.ssh/config and then type: ssh web1§Host web1¶  HostName 192.168.1.10¶  User admin¶  IdentityFile ~/.ssh/id_ed25519
+Fix SSH problems§If login fails, ask SSH to talk more. Read the last lines to find the reason (wrong key, firewall, permission).§ssh -vvv admin@192.168.1.10`],
+["✳","#a78bfa","Ansible Basics","Install Ansible and run your first commands.",`What is Ansible§Ansible does the same job on many servers from one place. You describe what you want, it makes it so.§ansible --version
+Control node and managed nodes§Control node is your boss computer where Ansible is installed. Managed nodes are the servers it controls.§# control node: your laptop/VM   managed nodes: web1, db1
+Agentless§Nothing is installed on the servers. Ansible just logs in over SSH, does the work and leaves.§ssh admin@web1 python3 --version
+Install Ansible§Install it only on the control node. Use dnf on Red Hat family, apt on Ubuntu.§sudo dnf install -y ansible-core ¶# Ubuntu: sudo apt install -y ansible
+Inventory file§The inventory is your server list, like a phone book. Groups let you call many servers at once.§[web]¶web1 ansible_host=192.168.1.10 ansible_user=admin¶[db]¶db1 ansible_host=192.168.1.20 ansible_user=admin
+ansible.cfg§A settings file in your project folder so you do not type options again and again.§[defaults]¶inventory = inventory.ini¶host_key_checking = False   # lab only
+Ping module§This is not a network ping. It checks that Ansible can log in and run Python on the server. pong = success.§ansible all -m ansible.builtin.ping
+Ad-hoc command§A one-line job without writing a file. -b means use sudo, -m is the module, -a gives its arguments.§ansible web -b -m ansible.builtin.package -a "name=htop state=present"
+Facts§Facts are details Ansible collects about each server: OS, IP, memory, CPU.§ansible web -m ansible.builtin.setup -a "filter=ansible_distribution*"
+Your first playbook§A playbook is a to-do list in a YAML file. Save it as first.yml and run it.§- hosts: all¶  tasks:¶    - ansible.builtin.debug: {msg: "Hello from {{ inventory_hostname }}"}¶# run: ansible-playbook first.yml`],
+["📘","#fbbf24","Playbooks & YAML","Write jobs as code and make them smart.",`YAML rules§YAML uses spaces for structure. Never use the Tab key. A dash starts a list item. A colon makes key: value.§- name: Example¶  ansible.builtin.debug:¶    msg: "spaces only, no tabs"
+Playbook structure§hosts = which servers, become = use sudo, tasks = the list of jobs, done in order from top to bottom.§- hosts: web¶  become: true¶  tasks:¶    - ansible.builtin.ping:
+Variables§A variable is a box with a name that holds a value. Use it with double curly braces.§- hosts: all¶  vars: {app: shop}¶  tasks:¶    - ansible.builtin.debug: {msg: "App is {{ app }}"}
+Facts as variables§Server details are ready-made variables, like the OS name or IP address.§- ansible.builtin.debug: {msg: "{{ ansible_distribution }} {{ ansible_default_ipv4.address }}"}
+register§Save the result of a task in a variable, then use it later.§- ansible.builtin.command: uptime¶  register: up¶- ansible.builtin.debug: {var: up.stdout}
+when (condition)§Run a task only if something is true, like an if statement.§- ansible.builtin.package: {name: httpd, state: present}¶  when: ansible_os_family == "RedHat"
+loop§Repeat one task for many items instead of writing it many times.§- ansible.builtin.package: {name: "{{ item }}", state: present}¶  loop: [vim, curl, git]
+Handlers§A handler runs only when something changed, and only once at the end. Perfect for restarting a service.§- ansible.builtin.copy: {src: app.conf, dest: /etc/app.conf}¶  notify: Restart app¶# handlers:¶#   - name: Restart app¶#     ansible.builtin.service: {name: app, state: restarted}
+Templates (Jinja2)§A template is a file with blanks. Ansible fills the blanks for each server, so every server gets its own config.§- ansible.builtin.template: {src: motd.j2, dest: /etc/motd}¶# motd.j2 contains: Welcome to {{ inventory_hostname }}
+Check mode, diff and tags§--check = practice run, --diff = show changes, --tags = run only chosen tasks.§ansible-playbook site.yml --check --diff ¶ansible-playbook site.yml --tags backup`],
+["📦","#38bdf8","Files & Backup","Copy, edit, back up and restore files safely.",`Create a folder§The file module makes folders and files, and sets owner and permissions.§- ansible.builtin.file: {path: /backup, state: directory, mode: "0700"}
+Copy a file§Send a file from your control node to the servers.§- ansible.builtin.copy: {src: motd.txt, dest: /etc/motd, owner: root, mode: "0644"}
+Change one line§lineinfile finds a line and changes it, or adds it if missing. It is safe to run many times.§- ansible.builtin.lineinfile: {path: /etc/selinux/config, regexp: "^SELINUX=", line: "SELINUX=enforcing"}
+Add a block of text§blockinfile adds many lines between two marker comments.§- ansible.builtin.blockinfile:¶    path: /etc/hosts¶    block: |¶      192.168.1.10 web1¶      192.168.1.20 db1
+Backup before change§Add backup: true and Ansible keeps a dated copy of the old file before changing it.§- ansible.builtin.lineinfile: {path: /etc/ssh/sshd_config, regexp: "^#?MaxAuthTries", line: "MaxAuthTries 3", backup: true}
+Make a tar.gz archive§Pack folders into one compressed file named with the server and date.§- community.general.archive:¶    path: [/etc, /var/www]¶    dest: "/backup/{{ inventory_hostname }}-{{ ansible_date_time.date }}.tar.gz"¶    format: gz
+Download backup to control node§fetch pulls a file from the server to your machine, so backup is stored in a safe different place.§- ansible.builtin.fetch: {src: "/backup/{{ inventory_hostname }}-{{ ansible_date_time.date }}.tar.gz", dest: ./backups/, flat: true}
+Sync folders with rsync§synchronize copies only changed files, so it is fast. Needs rsync on both sides.§- ansible.posix.synchronize: {src: /srv/data/, dest: /backup/data/}¶  delegate_to: "{{ inventory_hostname }}"
+Delete old backups§Find backups older than 7 days and remove them, so the disk does not become full.§- ansible.builtin.find: {paths: /backup, patterns: "*.tar.gz", age: 7d}¶  register: old¶- ansible.builtin.file: {path: "{{ item.path }}", state: absent}¶  loop: "{{ old.files }}"
+Schedule with cron§cron runs a job at a fixed time. This one runs the backup script daily at 2:30 AM.§- ansible.builtin.cron: {name: daily backup, minute: "30", hour: "2", job: /usr/local/bin/backup.sh}`],
+["👥","#34d399","Users, Packages & Services","Manage people, software and running programs.",`Create a user§Make a new account with a home folder and a group.§- ansible.builtin.user: {name: ravi, groups: wheel, shell: /bin/bash, create_home: true}
+Add SSH key for user§Place the public key so that user can log in without a password.§- ansible.posix.authorized_key: {user: ravi, key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"}
+Safe sudo rule§Give sudo rights in a separate file. validate checks the file first so you never lock yourself out.§- ansible.builtin.copy: {dest: /etc/sudoers.d/ravi, content: "ravi ALL=(ALL) NOPASSWD:ALL\\n", mode: "0440", validate: "visudo -cf %s"}
+Create a group§A group lets you give the same rights to many users at once.§- ansible.builtin.group: {name: developers, state: present}
+Install a package§The package module works on Red Hat and Ubuntu both. state: present means install if missing.§- ansible.builtin.package: {name: [git, vim, htop], state: present}
+Remove or update packages§state: absent removes. state: latest updates to the newest version.§- ansible.builtin.package: {name: telnet, state: absent}
+Add a repository§A repo is a software store address. Add it before installing software from it.§- ansible.builtin.yum_repository: {name: epel, description: EPEL, baseurl: "https://download.fedoraproject.org/pub/epel/$releasever/Everything/$basearch/", gpgcheck: false}
+Start and enable a service§started = run now. enabled = also start after every reboot.§- ansible.builtin.service: {name: chronyd, state: started, enabled: true}
+Restart or stop a service§Use restarted after a config change. Use stopped to switch it off.§- ansible.builtin.service: {name: crond, state: restarted}
+Reboot a server§The reboot module restarts the server and waits until it is back and reachable.§- ansible.builtin.reboot: {reboot_timeout: 600}`],
+["⚙️","#a3e635","Server Configuration","Make every server follow the same standard setup.",`Set hostname§Give each server a proper name, taken from your inventory.§- ansible.builtin.hostname: {name: "{{ inventory_hostname }}"}
+Set timezone§Same time zone everywhere makes logs easy to compare.§- community.general.timezone: {name: Asia/Kolkata}
+Manage /etc/hosts§Local name list. This adds a name for an IP address.§- ansible.builtin.lineinfile: {path: /etc/hosts, line: "192.168.1.20 db1"}
+Time sync with chrony§Servers must have the same clock. Install chrony and start it.§- ansible.builtin.package: {name: chrony, state: present}¶- ansible.builtin.service: {name: chronyd, state: started, enabled: true}
+Kernel setting (sysctl)§Tune the Linux kernel. swappiness 10 tells Linux to avoid using slow swap disk.§- ansible.posix.sysctl: {name: vm.swappiness, value: "10", state: present, reload: true}
+Open files limit§Apps like databases need to open many files. Raise the limit for all users.§- community.general.pam_limits: {domain: "*", limit_type: soft, limit_item: nofile, value: "65535"}
+LVM volume§LVM lets you resize disks later. A volume group is a pool, a logical volume is a slice. Use a spare lab disk.§- community.general.lvg: {vg: datavg, pvs: /dev/sdb}¶- community.general.lvol: {vg: datavg, lv: applv, size: 10g}
+Format and mount disk§Make a filesystem, then mount it. state: mounted also saves it in /etc/fstab.§- community.general.filesystem: {fstype: xfs, dev: /dev/datavg/applv}¶- ansible.posix.mount: {path: /data, src: /dev/datavg/applv, fstype: xfs, state: mounted}
+Log rotation§logrotate keeps old logs small by compressing and deleting them on a schedule.§- ansible.builtin.copy:¶    dest: /etc/logrotate.d/myapp¶    content: "/var/log/myapp/*.log {\\n weekly\\n rotate 4\\n compress\\n missingok\\n}\\n"
+Check disk space§Run a command, save the output and print it. Great for daily health checks.§- ansible.builtin.command: df -h /¶  register: disk¶- ansible.builtin.debug: {var: disk.stdout_lines}`],
+["🌐","#f472b6","Network Configuration","Set IPs, DNS, routes, firewall and test connections.",`Static IP address§A static IP never changes. Needs the community.general collection and NetworkManager.§- community.general.nmcli: {conn_name: eth0, ifname: eth0, type: ethernet, ip4: 192.168.10.20/24, gw4: 192.168.10.1, state: present}
+DNS servers§DNS turns names like google.com into IP addresses. Set which DNS servers to ask.§- community.general.nmcli: {conn_name: eth0, type: ethernet, dns4: [8.8.8.8, 1.1.1.1], state: present}
+Static route§A route tells the server which gateway to use to reach another network.§- community.general.nmcli: {conn_name: eth0, type: ethernet, routes4: ["10.10.0.0/16 192.168.10.254"], state: present}
+VLAN interface§A VLAN splits one network cable into separate virtual networks.§- community.general.nmcli: {type: vlan, conn_name: vlan20, ifname: vlan20, vlanid: 20, vlandev: eth0, ip4: 10.20.0.5/24, state: present}
+Open a firewall port§The firewall is the security guard. Allow only the doors you need.§- ansible.posix.firewalld: {port: 8080/tcp, permanent: true, immediate: true, state: enabled}
+Allow a service§Instead of port numbers, you can allow a service by name.§- ansible.posix.firewalld: {service: https, permanent: true, immediate: true, state: enabled}
+Allow SSH from one network only§A rich rule gives fine control. Only the 10.0.0.0/24 network can reach SSH.§- ansible.posix.firewalld:¶    rich_rule: 'rule family="ipv4" source address="10.0.0.0/24" service name="ssh" accept'¶    permanent: true¶    immediate: true¶    state: enabled
+Wait for a port§Wait until a service is really listening. Useful after starting or rebooting.§- ansible.builtin.wait_for: {host: 192.168.1.10, port: 22, timeout: 30}
+Test a website§The uri module visits a URL and checks the answer. 200 means OK.§- ansible.builtin.uri: {url: "http://localhost", status_code: 200}
+Cisco router config§Ansible can configure network devices too. Install the collection and set the connection type.§# ansible-galaxy collection install cisco.ios¶# inventory: ansible_connection=ansible.netcommon.network_cli ansible_network_os=cisco.ios.ios¶- hosts: routers¶  gather_facts: false¶  tasks:¶    - cisco.ios.ios_config: {lines: ["hostname R1"]}`],
+["🔒","#f87171","Security Hardening","Lock the server so attackers cannot easily enter.",`Disable root login§Root is the most powerful user, so hackers try it first. Block direct root login over SSH.§- ansible.builtin.lineinfile: {path: /etc/ssh/sshd_config, regexp: "^#?PermitRootLogin", line: "PermitRootLogin no", backup: true}
+Key-only login§Turn off passwords for SSH. Only people with the private key can enter. Test your key first!§- ansible.builtin.lineinfile: {path: /etc/ssh/sshd_config, regexp: "^#?PasswordAuthentication", line: "PasswordAuthentication no"}
+Check config before restart§validate runs sshd -t before saving. A broken SSH config can lock you out, so always validate.§- ansible.builtin.lineinfile: {path: /etc/ssh/sshd_config, regexp: "^#?MaxAuthTries", line: "MaxAuthTries 3", validate: "sshd -t -f %s"}¶- ansible.builtin.service: {name: sshd, state: restarted}   # Ubuntu: ssh
+SELinux enforcing§SELinux is an extra guard that limits what each program can do, even if it is hacked.§- ansible.posix.selinux: {policy: targeted, state: enforcing}
+SELinux boolean§Switch small SELinux permissions on or off. Example: let the web server connect to the network.§- ansible.posix.seboolean: {name: httpd_can_network_connect, state: true, persistent: true}
+fail2ban§fail2ban blocks an IP address that tries wrong passwords again and again.§- ansible.builtin.package: {name: fail2ban, state: present}¶- ansible.builtin.service: {name: fail2ban, state: started, enabled: true}
+Audit rule§auditd is a CCTV camera for the server. This rule records any change to the SSH config.§- ansible.builtin.copy: {dest: /etc/audit/rules.d/ssh.rules, content: "-w /etc/ssh/sshd_config -p wa -k sshd\\n"}¶- ansible.builtin.command: augenrules --load
+Password policy§Force a minimum password length of 12 characters.§- ansible.builtin.lineinfile: {path: /etc/security/pwquality.conf, regexp: "^#?minlen", line: "minlen = 12"}
+Fix file permissions§Important files must not be readable by everyone. Set the correct owner and mode.§- ansible.builtin.file: {path: /etc/ssh/sshd_config, owner: root, group: root, mode: "0600"}
+Ansible Vault (secrets)§Vault locks passwords inside a file with a master password, so you can store it safely in Git.§ansible-vault create secrets.yml ¶ansible-playbook site.yml --ask-vault-pass`],
+["🚀","#fb923c","Web, Database & Apps","Deploy real applications the way companies do.",`Install Nginx§Nginx is a popular web server. Install it and start it.§- ansible.builtin.package: {name: nginx, state: present}¶- ansible.builtin.service: {name: nginx, state: started, enabled: true}
+Nginx config template§Use a template so each server gets its own config. validate tests it before saving.§- ansible.builtin.template: {src: nginx.conf.j2, dest: /etc/nginx/nginx.conf, backup: true, validate: "nginx -t -c %s"}
+Deploy a web page§Put your own page on the server. The name of the server appears in it.§- ansible.builtin.copy: {dest: /usr/share/nginx/html/index.html, content: "<h1>Hello from {{ inventory_hostname }}</h1>"}
+Install Apache§Apache (httpd) is another web server. Same idea, different name.§- ansible.builtin.package: {name: httpd, state: present}¶- ansible.builtin.service: {name: httpd, state: started, enabled: true}
+Install MariaDB§MariaDB is a database, a digital cupboard to store data in tables.§- ansible.builtin.package: {name: [mariadb-server, python3-PyMySQL], state: present}¶- ansible.builtin.service: {name: mariadb, state: started, enabled: true}
+Create a database§Needs the community.mysql collection. This creates an empty database called shop.§- community.mysql.mysql_db: {name: shop, state: present, login_unix_socket: /var/lib/mysql/mysql.sock}
+Create a database user§Give the app its own user with its own password, not the admin account. Keep db_pass in Vault.§- community.mysql.mysql_user: {name: shopuser, password: "{{ db_pass }}", priv: "shop.*:ALL", state: present, login_unix_socket: /var/lib/mysql/mysql.sock}
+Install Docker (Ubuntu)§Docker runs apps inside neat boxes called containers.§- ansible.builtin.apt: {name: docker.io, state: present, update_cache: true}¶- ansible.builtin.service: {name: docker, state: started, enabled: true}
+Run a container§Start an Nginx container and open it on port 8080. Needs: ansible-galaxy collection install community.docker§- community.docker.docker_container: {name: web, image: nginx, ports: ["8080:80"], state: started}
+Deploy code from Git§Download your application code from a Git repository to the server.§- ansible.builtin.git: {repo: "https://github.com/user/app.git", dest: /opt/app, version: main}`],
+["🏢","#2dd4bf","Roles, Patching & Operations","How big companies organise and safely run automation.",`Create a role§A role is a ready-made folder for one job (like web server). It makes big projects tidy and reusable.§ansible-galaxy init roles/baseline
+Use a role§Call the role by name. All its tasks run on the chosen servers.§- hosts: all¶  become: true¶  roles: [baseline]
+Install collections§Collections are add-on packs of modules. List them in requirements.yml so everybody gets the same.§ansible-galaxy collection install community.general ansible.posix community.mysql
+Patch all servers§Update every package to the latest version. Do this in a maintenance window.§- ansible.builtin.package: {name: "*", state: latest}
+Patch, then reboot if needed§On Red Hat family, needs-restarting tells if a reboot is required.§- ansible.builtin.command: needs-restarting -r¶  register: rb¶  failed_when: false¶- ansible.builtin.reboot:¶  when: rb.rc == 1
+Rolling update§serial: 1 updates one server at a time, so your website never goes fully down.§- hosts: web¶  become: true¶  serial: 1¶  tasks:¶    - ansible.builtin.package: {name: nginx, state: latest}
+Error handling§block tries the tasks. If something fails, rescue runs a clean-up. always runs at the end.§- block:¶    - ansible.builtin.command: /bin/false¶  rescue:¶    - ansible.builtin.debug: {msg: "Something failed, cleaning up"}
+Health report§Collect memory and disk numbers from all servers in one command.§ansible all -m ansible.builtin.shell -a "free -m ; df -h /"
+Debug problems§Add -v for more detail. Up to -vvvv shows even SSH steps.§ansible-playbook site.yml -vvv
+Check quality, then run§Syntax-check finds typing errors. ansible-lint checks best practices. Always do both before production.§ansible-playbook site.yml --syntax-check ¶ansible-lint site.yml`]
+];
+var n=0,out=document.getElementById("modules"),toc=document.getElementById("toc");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+M.forEach(function(m,i){
+ var d=el("details","module");d.id="m"+(i+1);d.style.setProperty("--c",m[1]);d.open=i<1;
+ var s=el("summary");var rows=m[4].split("\n");
+ s.appendChild(el("span","module-icon",m[0]));s.appendChild(el("span","module-title",(i+1)+". "+m[2]));s.appendChild(el("span","module-count",rows.length+" topics"));s.appendChild(el("span","chevron","＋"));d.appendChild(s);
+ var b=el("div","module-body");b.appendChild(el("p","module-intro",m[3]));
+ rows.forEach(function(r){var p=r.split("§");n++;var t=el("div","topic");var h=el("h4");h.appendChild(el("span",null,n));h.appendChild(document.createTextNode(p[0]));t.appendChild(h);t.appendChild(el("p",null,p[1]));
+  var w=el("div","code"),pre=el("pre"),c=el("code",null,p[2].replace(/¶/g,"\n"));pre.appendChild(c);var bt=el("button","copy","Copy");bt.type="button";
+  bt.onclick=function(){var x=c.textContent;if(navigator.clipboard){navigator.clipboard.writeText(x).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy"},1500)})}};
+  w.appendChild(pre);w.appendChild(bt);t.appendChild(w);b.appendChild(t)});
+ d.appendChild(b);out.appendChild(d);
+ var a=el("a",null,m[2]);a.href="#m"+(i+1);a.style.setProperty("--c",m[1]);a.insertBefore(el("i"),a.firstChild);toc.appendChild(a);
+ a.onclick=function(){d.open=true};
+});
+var tg=document.querySelector(".menu-toggle"),nv=document.querySelector(".main-nav");
+tg.onclick=function(){var o=nv.classList.toggle("open");tg.setAttribute("aria-expanded",o)};
+document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
