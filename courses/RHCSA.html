@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn RHCSA and Red Hat Enterprise Linux from zero with 500 simple, copy-ready commands: files, users, permissions, storage, LVM, networking, firewall, SELinux, boot and containers."><meta name="theme-color" content="#0a0b1e"><title>RHCSA &amp; Red Hat Linux Commands | Cybertech Learning</title>
+<link rel="icon" href="../my-portfolio/courses
+/RHCSA">
+<style>
+:root{--bg:#0a0b1e;--card:#12142e;--tx:#eaf0ff;--mu:#a9b2d6;--ln:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 85% -5%,#3b1d6e66,transparent),radial-gradient(800px 500px at -5% 25%,#0b4f6c66,transparent),var(--bg)}
+a{color:inherit;text-decoration:none}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:#0a0b1eee;backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a855f7,#f43f5e);font-size:.9rem;color:#fff}
+.brand b{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{display:block;font-size:.62rem;color:var(--mu);font-weight:500}
+.main-nav{display:flex;gap:6px}.main-nav a{padding:8px 14px;border-radius:99px;color:var(--mu);font-size:.95rem}.main-nav a:hover{color:#fff;background:#ffffff14}
+.main-nav .nav-cta{color:#fff;font-weight:600;background:linear-gradient(90deg,#06b6d4,#a855f7)}
+.menu-toggle{display:none;background:none;border:1px solid var(--ln);color:#fff;border-radius:10px;font-size:1.2rem;padding:6px 12px}
+.page-hero{padding:50px 5vw 36px;border-bottom:1px solid var(--ln)}.page-hero-inner{max-width:1200px;margin:auto}
+.back-link{color:var(--mu);font-size:.9rem}.eyebrow{display:inline-block;margin:16px 0 8px;padding:4px 14px;border-radius:99px;font-size:.85rem;font-weight:600;color:#67e8f9;background:#06b6d422;border:1px solid #06b6d455}
+.title-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.course-icon{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#f43f5e,#f59e0b);box-shadow:0 10px 40px #f43f5e55}
+h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#67e8f9,#c084fc,#fb7185,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title-row p{margin:8px 0 0;max-width:740px;color:var(--mu);font-size:1.1rem}
+.page-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.page-meta span{padding:6px 14px;border-radius:10px;background:#ffffff10;border:1px solid var(--ln);font-size:.9rem}
+.content-layout{max-width:1200px;margin:auto;padding:32px 5vw 60px;display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start}
+.side{position:sticky;top:88px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--ln)}
+.side h3{margin:0 0 10px}.toc{display:grid;gap:2px;max-height:65vh;overflow:auto}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:.9rem;color:var(--mu)}.toc a:hover{background:#ffffff12;color:#fff}.toc i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.side-link{display:block;margin-top:14px;color:#67e8f9;font-weight:600}
+.howto{margin-bottom:22px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#0e749044,#6d28d944);border:1px solid var(--ln)}
+.howto h2{margin:0 0 6px}.howto p{margin:6px 0;color:#d5def8}
+.module{margin-bottom:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card) 60%);scroll-margin-top:90px}
+.module summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none}.module summary::-webkit-details-marker{display:none}
+.module-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;font-size:1.5rem;background:var(--c)}
+.module-title{flex:1;font-size:1.2rem;font-weight:700}.module-count{font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.chevron{font-size:1.3rem;color:var(--c);transition:transform .2s}.module[open] .chevron{transform:rotate(45deg)}
+.module-body{padding:0 18px 20px}.module-intro{margin:0 0 14px;color:var(--mu)}
+.topic{margin-bottom:12px;padding:14px 16px;border-radius:14px;background:#ffffff0a;border-left:4px solid var(--c)}
+.topic h4{margin:0 0 4px;font-size:1.05rem}.topic h4 span{display:inline-block;min-width:34px;margin-right:6px;padding:0 8px;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.85rem;text-align:center}
+.topic p{margin:0 0 10px;color:#cfd8f6}
+.code{position:relative}.code pre{margin:0;padding:14px;border-radius:10px;background:#05060f;border:1px solid var(--ln);overflow-x:auto;font-size:.84rem;line-height:1.55;color:#d8e2ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;top:6px;right:6px;cursor:pointer;font-size:.75rem;padding:3px 10px;border-radius:8px;border:1px solid var(--ln);background:#ffffff18;color:#fff}.copy:hover{background:var(--c);color:#0a0b1e}
+.next-step{margin-top:26px;padding:28px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#0e7490aa,#6d28d9aa,#be123caa);border:1px solid var(--ln)}
+.next-step h3{margin:0 0 6px;font-size:1.5rem}.button{display:inline-block;margin-top:8px;padding:12px 26px;border-radius:99px;font-weight:700;color:#0a0b1e;background:linear-gradient(90deg,#fde047,#fb923c)}
+.footer{padding:40px 5vw 24px;border-top:1px solid var(--ln);background:#070817}.footer-top{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer p{color:var(--mu);max-width:420px;font-size:.92rem}.footer h4{margin:0 0 10px;color:#67e8f9}.footer-top a:not(.brand){display:block;color:var(--mu);padding:3px 0}.footer-top a:not(.brand):hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mu);font-size:.85rem}
+@media(max-width:900px){.content-layout,.footer-top{grid-template-columns:1fr}.side{position:static}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:5vw;right:5vw;top:64px;flex-direction:column;padding:12px;border-radius:16px;background:#12142e;border:1px solid var(--ln)}.main-nav.open{display:flex}.module-count{display:none}}
+#find{width:100%;margin-top:10px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:#05060f;color:#fff;font:inherit}
+.cmd{display:grid;grid-template-columns:34px minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;margin-bottom:6px;border-radius:10px;background:#ffffff09}
+.cmd:hover{background:#ffffff15}.cmd b{display:block;text-align:center;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.78rem}
+.cmd code{padding:5px 10px;border-radius:8px;background:#05060f;color:#d8e2ff;font-size:.84rem;white-space:pre;overflow-x:auto}
+.cmd em{font-style:normal;color:#cfd8f6;font-size:.92rem}.cmd .copy{position:static}
+@media(max-width:700px){.cmd{grid-template-columns:34px 1fr auto}.cmd em{grid-column:2/4}}
+</style></head>
+<body id="top">
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning ↗</a></nav>
+</header><main>
+<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><br><span class="eyebrow">Linux • Storage • Network • SELinux • Containers</span><div class="title-row"><span class="course-icon">🎩</span><div><h1>RHCSA &amp; Red Hat Linux</h1><p>Red Hat Enterprise Linux is used by banks, telecom and big companies. Learn every command a Linux admin needs, from the first login to storage, network, security and containers, in simple words.</p></div></div><div class="page-meta"><span>◈ Zero → Advanced</span><span>▤ 22 modules</span><span>⌨ 500+ commands</span><span>✓ Self-paced</span></div></div></section>
+<section class="content-layout"><aside><div class="side"><h3>Modules</h3><nav class="toc" id="toc"></nav><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
+<div class="curriculum">
+<div class="howto"><h2>How to practise</h2><p><b>1.</b> Use a practice RHEL, Rocky or AlmaLinux VM. Never test on a live server.</p><p><b>2.</b> Most commands need root. Use <code>sudo</code> before them or log in as root.</p><p><b>3.</b> Names like <code>/dev/sdb</code>, <code>ravi</code> and <code>server</code> are examples. Check your own with <code>lsblk</code> and change the names.</p><p><b>4.</b> Careful: <code>rm -rf</code>, <code>mkfs</code>, <code>wipefs</code> and <code>dd</code> erase data for ever.</p><input id="find" type="search" placeholder="Search all commands, e.g. firewall, lvm, user..." aria-label="Search commands"></div><div id="modules"></div>
+<div class="next-step"><h3>Practice every command in a lab.</h3><p>Type each command yourself, read the output and learn what changed.</p><a class="button" href="../courses/labs.html">Open practical labs ↗</a></div>
+</div></section></main>
+<footer class="footer">
+ <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
+ <div><h4>Explore</h4><a href="courses/linux.html">Linux &amp; RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
+ <div><h4>Resources</h4><a href="courses/labs.html">Practical labs</a><a href="courses/docs.html">Documentation</a><a href="about.html">About the platform</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+ <div class="footer-bottom"><span>© <span id="year"></span> Cybertech Learning</span><span>Built for learning • No paid course claims</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script>
+var M=[
+["🧭","#22d3ee","Basics & Help","First commands to know where you are and get help.",`whoami§Show current user
+id§Show UID, GID, groups
+hostname§Show system name
+uname -r§Show kernel version
+uname -a§Show all system info
+cat /etc/redhat-release§Show RHEL version
+hostnamectl§Show OS and host details
+date§Show date and time
+timedatectl§Show time settings
+uptime§Show uptime and load
+who§Show logged-in users
+w§Who is doing what
+last§Show login history
+pwd§Show current folder
+clear§Clear the screen
+history§Show command history
+!!§Repeat last command
+man ls§Read manual page
+man -k passwd§Search manuals by keyword
+ls --help§Quick help for a command
+info coreutils§Read info documentation
+whatis ls§One-line description
+which python3§Find command location
+type cd§Show command type
+echo $SHELL§Show current shell`],
+["📁","#a78bfa","Files & Directories","Create, copy, move, delete and link.",`ls§List files
+ls -l§Long list with details
+ls -la§Include hidden files
+ls -lh§Human-readable sizes
+ls -ltr§Sort by time, oldest first
+ls -ld /etc§Show folder itself
+cd /etc§Go to /etc
+cd ~§Go to home folder
+cd -§Go to previous folder
+cd ..§Go up one level
+mkdir data§Create folder
+mkdir -p a/b/c§Create nested folders
+touch file1§Create empty file
+cp a.txt b.txt§Copy file
+cp -r dir1 dir2§Copy folder
+cp -p a.txt /tmp§Copy, keep attributes
+mv a.txt b.txt§Rename or move
+rm a.txt§Delete file
+rm -r dir1§Delete folder
+rm -rf dir1§Force delete folder
+rmdir emptydir§Delete empty folder
+ln -s /etc/hosts h§Create soft link
+ln a.txt hard§Create hard link
+readlink -f h§Show link target
+tree /etc/ssh§Show folder tree`],
+["📄","#fbbf24","View & Edit Text","Read files and process their text.",`cat file§Show file content
+cat -n file§Show with line numbers
+tac file§Show lines reversed
+less file§Scroll through file
+more file§Page through file
+head file§First 10 lines
+head -n 5 file§First 5 lines
+tail file§Last 10 lines
+tail -n 20 file§Last 20 lines
+tail -f /var/log/messages§Follow log live
+wc -l file§Count lines
+wc -w file§Count words
+file /bin/ls§Detect file type
+stat file§Show file details
+strings /bin/ls§Show readable text in binary
+nl file§Number lines
+cut -d: -f1 /etc/passwd§Cut first field
+sort file§Sort lines
+sort -n file§Sort numbers
+uniq file§Remove adjacent duplicates
+sort file | uniq -c§Count duplicates
+tr a-z A-Z§Change lower to upper
+diff a.txt b.txt§Compare two files
+cmp a b§Compare bytes
+echo "hi" > f§Write text to file`],
+["🔎","#34d399","Search: grep, sed, awk, find","Find text and files quickly.",`grep root /etc/passwd§Find lines with root
+grep -i error file§Ignore case
+grep -v '^#' file§Hide comment lines
+grep -n word file§Show line numbers
+grep -r word /etc§Search folders
+grep -c word file§Count matches
+grep -E 'a|b' file§Regex search
+sed 's/old/new/' file§Replace first match
+sed -i 's/old/new/g' file§Replace all, edit file
+sed -n '5,10p' file§Print lines 5 to 10
+sed '/^$/d' file§Delete empty lines
+awk '{print $1}' file§Print first column
+awk -F: '{print $1}' /etc/passwd§List usernames
+find / -name "*.conf"§Find by name
+find /home -user ravi§Find by owner
+find / -size +100M§Find big files
+find / -perm -4000§Find SUID files
+find /var -mtime -1§Changed in last day
+find /tmp -type f -delete§Delete found files
+find / -type d -name log§Find folders
+locate passwd§Fast name search
+updatedb§Refresh locate database
+vim file§Edit with vim
+vimtutor§Learn vim
+nano file§Simple editor`],
+["🗜️","#38bdf8","Archive & Transfer","Compress files and copy them between servers.",`tar -cvf a.tar dir§Create tar archive
+tar -xvf a.tar§Extract tar
+tar -tvf a.tar§List tar contents
+tar -czvf a.tar.gz dir§Create gzip archive
+tar -xzvf a.tar.gz§Extract gzip archive
+tar -cjvf a.tar.bz2 dir§Create bzip2 archive
+tar -xjvf a.tar.bz2§Extract bzip2 archive
+tar -cJvf a.tar.xz dir§Create xz archive
+tar -xvf a.tar -C /tmp§Extract to a folder
+gzip file§Compress file
+gunzip file.gz§Decompress gzip
+bzip2 file§Compress with bzip2
+bunzip2 file.bz2§Decompress bzip2
+xz file§Compress with xz
+unxz file.xz§Decompress xz
+zip -r a.zip dir§Create zip
+unzip a.zip§Extract zip
+scp file user@host:/tmp§Copy file over SSH
+scp -r dir user@host:/tmp§Copy folder over SSH
+scp user@host:/etc/hosts .§Download file
+rsync -av src/ dest/§Sync folders
+rsync -avz src/ user@host:/dest/§Sync over SSH
+sftp user@host§Interactive secure FTP
+curl -O https://example.com/f§Download file
+wget https://example.com/f§Download file`],
+["👥","#f472b6","Users & Groups","Create and manage accounts.",`useradd ravi§Create user
+useradd -m -s /bin/bash ravi§User with home and shell
+useradd -u 2001 ravi§Set UID
+useradd -G wheel ravi§Add to extra group
+useradd -d /data/ravi ravi§Custom home folder
+useradd -s /sbin/nologin svc§User with no login
+usermod -aG wheel ravi§Add user to group
+usermod -L ravi§Lock account
+usermod -U ravi§Unlock account
+usermod -s /bin/sh ravi§Change shell
+usermod -e 2027-12-31 ravi§Set expiry date
+userdel ravi§Delete user
+userdel -r ravi§Delete user and home
+passwd ravi§Set password
+passwd -l ravi§Lock password
+passwd -e ravi§Force password change
+echo "pw" | passwd --stdin ravi§Set password from script
+chage -l ravi§Show password aging
+chage -M 90 ravi§Max password age 90 days
+chage -E 0 ravi§Expire account now
+groupadd dev§Create group
+groupadd -g 3000 dev§Create group with GID
+groupmod -n devs dev§Rename group
+groupdel devs§Delete group
+gpasswd -a ravi dev§Add user to group`],
+["🔐","#f87171","Permissions & ACL","Control who can read, write and run.",`chmod 755 file§Set rwxr-xr-x
+chmod 644 file§Set rw-r--r--
+chmod u+x file§Add execute for owner
+chmod g-w file§Remove group write
+chmod o= file§Remove all for others
+chmod a+r file§Everyone can read
+chmod -R 750 dir§Change folder recursively
+chown ravi file§Change owner
+chown ravi:dev file§Change owner and group
+chown -R ravi:dev dir§Recursive ownership
+chgrp dev file§Change group
+umask§Show default mask
+umask 027§Set default mask
+chmod u+s file§Set SUID
+chmod g+s dir§Set SGID on folder
+chmod +t /shared§Set sticky bit
+chmod 2770 /shared§SGID plus rwx for owner and group
+lsattr file§Show file attributes
+chattr +i file§Make file immutable
+chattr -i file§Remove immutable flag
+getfacl file§Show ACL
+setfacl -m u:ravi:rw file§Give user ACL access
+setfacl -m g:dev:rx dir§Give group ACL access
+setfacl -x u:ravi file§Remove one ACL entry
+setfacl -b file§Remove all ACLs`],
+["⚡","#fb923c","Processes & Jobs","See and control running programs.",`ps§Show your processes
+ps aux§Show all processes
+ps -ef§All processes, full format
+ps -u ravi§Processes of a user
+top§Live process monitor
+htop§Better live monitor
+pgrep sshd§Find PID by name
+pidof sshd§Show PID
+kill 1234§Stop process (SIGTERM)
+kill -9 1234§Force kill
+kill -HUP 1234§Reload process
+killall httpd§Kill by name
+pkill -u ravi§Kill user's processes
+nice -n 10 cmd§Start with low priority
+renice -n 5 -p 1234§Change priority
+jobs§Show background jobs
+sleep 100 &§Run in background
+fg %1§Bring job to foreground
+bg %1§Resume job in background
+nohup cmd &§Keep running after logout
+free -h§Show memory
+vmstat 2§Show CPU and memory every 2s
+iostat§Show disk activity
+lsof -i :22§Who uses port 22
+tuned-adm list§List tuning profiles`],
+["⏰","#2dd4bf","Scheduling & sudo","Run jobs on time and give admin power safely.",`crontab -e§Edit your cron jobs
+crontab -l§List cron jobs
+crontab -r§Remove cron jobs
+crontab -e -u ravi§Edit another user's cron
+30 2 * * * /backup.sh§Cron line: daily 2:30 AM
+*/5 * * * * cmd§Cron line: every 5 minutes
+0 0 * * 0 cmd§Cron line: Sunday midnight
+@reboot cmd§Cron line: run at boot
+cat /etc/crontab§View system cron
+ls /etc/cron.d§System cron folder
+ls /etc/cron.daily§Daily scripts
+at now + 5 minutes§Schedule one-time job
+atq§List at jobs
+atrm 3§Remove at job
+systemctl enable --now atd§Start at service
+systemctl list-timers§List systemd timers
+sudo command§Run as root
+sudo -i§Open root shell
+sudo -u ravi cmd§Run as another user
+sudo -l§List your sudo rights
+su - ravi§Switch user with environment
+visudo§Edit sudoers safely
+echo 'ravi ALL=(ALL) ALL' > /etc/sudoers.d/ravi§Give sudo rights
+visudo -c§Check sudoers syntax
+journalctl _COMM=sudo§Show sudo logs`],
+["⚙️","#22d3ee","systemd Services & Targets","Start, stop and enable services.",`systemctl status sshd§Show service status
+systemctl start sshd§Start service
+systemctl stop sshd§Stop service
+systemctl restart sshd§Restart service
+systemctl reload sshd§Reload config
+systemctl enable sshd§Start at boot
+systemctl disable sshd§Do not start at boot
+systemctl enable --now sshd§Enable and start
+systemctl is-active sshd§Check if running
+systemctl is-enabled sshd§Check boot setting
+systemctl mask firewalld§Block service from starting
+systemctl unmask firewalld§Undo mask
+systemctl list-units --type=service§List services
+systemctl list-unit-files§List installed units
+systemctl --failed§Show failed units
+systemctl daemon-reload§Reload unit files
+systemctl cat sshd§Show unit file
+systemctl edit sshd§Override unit settings
+systemctl get-default§Show default target
+systemctl set-default multi-user.target§Boot to text mode
+systemctl set-default graphical.target§Boot to GUI
+systemctl isolate rescue.target§Switch to rescue mode
+systemctl reboot§Restart server
+systemctl poweroff§Shut down
+systemctl list-dependencies sshd§Show dependencies`],
+["📜","#a78bfa","Logs & Time","Read logs and keep the clock right.",`journalctl§Show all logs
+journalctl -b§Logs since this boot
+journalctl -b -1§Logs of previous boot
+journalctl -u sshd§Logs of one service
+journalctl -f§Follow logs live
+journalctl -p err§Only error logs
+journalctl --since "1 hour ago"§Recent logs
+journalctl -n 50§Last 50 lines
+journalctl _UID=1000§Logs of one user
+journalctl --disk-usage§Show log size
+mkdir -p /var/log/journal§Make logs persistent
+systemctl restart systemd-journald§Apply journal change
+tail -f /var/log/messages§Watch system log
+tail /var/log/secure§Show login and security log
+cat /var/log/dnf.log§Package log
+dmesg§Kernel messages
+dmesg -T§Kernel messages with time
+logger "test message"§Write to system log
+systemctl status rsyslog§Check rsyslog
+timedatectl list-timezones§List timezones
+timedatectl set-timezone Asia/Kolkata§Set timezone
+timedatectl set-ntp true§Enable time sync
+chronyc sources§Show time servers
+chronyc tracking§Show sync status
+systemctl enable --now chronyd§Start chrony`],
+["📦","#fbbf24","Packages: dnf & rpm","Install, update and query software.",`dnf install httpd§Install package
+dnf install -y httpd§Install without asking
+dnf remove httpd§Remove package
+dnf update§Update all packages
+dnf update httpd§Update one package
+dnf upgrade --security§Install security updates
+dnf check-update§List available updates
+dnf search nginx§Search packages
+dnf info httpd§Show package details
+dnf list installed§List installed packages
+dnf list available§List available packages
+dnf provides /usr/bin/vim§Which package owns file
+dnf provides */semanage§Find package for a command
+dnf group list§List package groups
+dnf group install "Server with GUI"§Install a group
+dnf history§Show dnf history
+dnf history undo 5§Undo transaction
+dnf clean all§Clear dnf cache
+dnf makecache§Rebuild cache
+dnf download httpd§Download RPM only
+dnf module list§List modules
+dnf module enable nodejs:18§Enable module stream
+dnf autoremove§Remove unused packages
+rpm -qa§List all installed RPMs
+rpm -q httpd§Check if installed
+rpm -qi httpd§Package information
+rpm -ql httpd§List package files
+rpm -qf /etc/passwd§Which RPM owns file
+rpm -qc httpd§List config files
+rpm -ivh pkg.rpm§Install local RPM`],
+["🏪","#34d399","Repos & Subscription","Connect to Red Hat and manage software sources.",`subscription-manager register§Register system to Red Hat
+subscription-manager status§Show subscription status
+subscription-manager list --available§List subscriptions
+subscription-manager attach --auto§Attach subscription automatically
+subscription-manager repos --list§List repos
+subscription-manager repos --enable=rhel-9-for-x86_64-baseos-rpms§Enable a repo
+dnf repolist§List enabled repos
+dnf repolist all§List all repos
+dnf config-manager --add-repo URL§Add repo from URL
+dnf config-manager --disable repo§Disable a repo
+dnf --enablerepo=epel install pkg§Use a repo once
+ls /etc/yum.repos.d§Repo files folder
+rpm -K pkg.rpm§Check RPM signature
+rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release§Import GPG key
+createrepo /repo§Make a local repo`],
+["💽","#38bdf8","Disks & Partitions","See disks, partition them and make filesystems.",`lsblk§List block devices
+lsblk -f§Show filesystems and UUIDs
+blkid§Show UUIDs
+fdisk -l§List all disks
+fdisk /dev/sdb§Partition MBR disk
+parted -l§List disks with parted
+parted /dev/sdb mklabel gpt§Create GPT table
+parted /dev/sdb mkpart primary xfs 1MiB 5GiB§Create partition
+parted /dev/sdb print§Show partition table
+parted /dev/sdb rm 1§Remove partition
+gdisk /dev/sdb§Partition GPT disk
+partprobe /dev/sdb§Re-read partition table
+udevadm settle§Wait for devices
+df -h§Show free disk space
+df -hT§Show space and fs type
+df -i§Show inode usage
+du -sh /var§Folder size summary
+du -h --max-depth=1 /var§Size per subfolder
+mkfs.xfs /dev/sdb1§Make XFS filesystem
+mkfs.ext4 /dev/sdb1§Make ext4 filesystem
+mkfs.vfat /dev/sdb1§Make FAT filesystem
+wipefs -a /dev/sdb§Wipe signatures
+dd if=/dev/zero of=/dev/sdb bs=1M count=10§Erase disk start
+smartctl -a /dev/sda§Show disk health
+echo 1 > /sys/block/sdb/device/rescan§Rescan disk size`],
+["🧱","#f472b6","LVM, Swap, VDO & Stratis","Flexible storage that can grow.",`pvcreate /dev/sdb1§Create physical volume
+pvs§Short PV list
+pvdisplay§Detailed PV info
+vgcreate datavg /dev/sdb1§Create volume group
+vgs§Short VG list
+vgdisplay datavg§Detailed VG info
+vgextend datavg /dev/sdc1§Add disk to VG
+vgreduce datavg /dev/sdc1§Remove disk from VG
+lvcreate -n applv -L 5G datavg§Create 5G logical volume
+lvcreate -n applv -l 100%FREE datavg§Use all free space
+lvs§Short LV list
+lvdisplay /dev/datavg/applv§Detailed LV info
+lvextend -L +2G /dev/datavg/applv§Grow LV by 2G
+lvextend -r -L +2G /dev/datavg/applv§Grow LV and filesystem
+xfs_growfs /data§Grow XFS filesystem
+resize2fs /dev/datavg/applv§Grow ext4 filesystem
+lvreduce -r -L 3G /dev/datavg/applv§Shrink ext4 LV (not XFS)
+lvremove /dev/datavg/applv§Delete LV
+vgremove datavg§Delete VG
+pvremove /dev/sdb1§Remove PV
+pvmove /dev/sdb1§Move data off a disk
+lvcreate -s -n snap -L 1G /dev/datavg/applv§Create snapshot
+mkswap /dev/sdb2§Format swap
+swapon /dev/sdb2§Enable swap
+swapoff /dev/sdb2§Disable swap
+swapon --show§Show swap areas
+lvcreate --type vdo -n vdolv -L 10G -V 30G datavg§Create VDO volume
+stratis pool create pool1 /dev/sdd§Create Stratis pool
+stratis filesystem create pool1 fs1§Create Stratis filesystem
+stratis pool list§List Stratis pools`],
+["🗄️","#f87171","Mounts, NFS & Autofs","Attach storage and share it on the network.",`mount /dev/sdb1 /mnt§Mount a filesystem
+mount§Show mounted filesystems
+mount -a§Mount all in fstab
+mount -o remount,rw /§Remount read-write
+umount /mnt§Unmount
+findmnt§Show mounts as tree
+findmnt --verify§Check fstab for errors
+cat /etc/fstab§View fstab
+UUID=xxxx /data xfs defaults 0 0§Example fstab line
+blkid /dev/sdb1§Get UUID for fstab
+xfs_info /data§Show XFS details
+xfs_repair /dev/sdb1§Repair XFS
+fsck /dev/sdb1§Check ext filesystem
+e2label /dev/sdb1 DATA§Set ext4 label
+xfs_admin -L DATA /dev/sdb1§Set XFS label
+showmount -e server§List NFS exports
+mount -t nfs server:/share /mnt§Mount NFS share
+dnf install -y nfs-utils§Install NFS tools
+echo "/share *(rw,sync)" >> /etc/exports§Export a folder
+exportfs -rav§Apply exports
+systemctl enable --now nfs-server§Start NFS server
+dnf install -y autofs§Install autofs
+echo "/misc /etc/auto.misc" >> /etc/auto.master§Add autofs map
+systemctl enable --now autofs§Start autofs
+lsof +D /mnt§Who uses a mount point`],
+["🌐","#fb923c","Networking","IP addresses, routes and NetworkManager.",`ip addr§Show IP addresses
+ip a§Short form
+ip -br a§Brief address list
+ip link§Show interfaces
+ip route§Show routes
+ip neigh§Show ARP table
+ip addr add 192.168.1.50/24 dev eth0§Add temporary IP
+ip link set eth0 up§Bring interface up
+ss -tuln§Show listening ports
+ss -tulnp§Listening ports with process
+netstat -tulnp§Old port view
+ping -c 4 8.8.8.8§Test connectivity
+traceroute 8.8.8.8§Trace the path
+tracepath 8.8.8.8§Trace path without root
+nmcli device status§Show devices
+nmcli connection show§List connections
+nmcli connection add type ethernet con-name lan ifname eth0 ip4 192.168.1.50/24 gw4 192.168.1.1§Create static connection
+nmcli connection modify lan ipv4.dns 8.8.8.8§Set DNS
+nmcli connection modify lan ipv4.method manual§Use manual IP
+nmcli connection modify lan +ipv4.routes "10.0.0.0/8 192.168.1.254"§Add static route
+nmcli connection up lan§Activate connection
+nmcli connection down lan§Deactivate connection
+nmcli connection delete lan§Delete connection
+nmtui§Text menu for network
+nmcli general hostname§Show hostname via nmcli`],
+["🛡️","#2dd4bf","Hostname, DNS & Firewall","Names and traffic rules.",`hostnamectl set-hostname server1.example.com§Set hostname
+cat /etc/hosts§View hosts file
+cat /etc/resolv.conf§View DNS servers
+nslookup google.com§Look up a name
+dig google.com§Detailed DNS lookup
+dig +short google.com§Short DNS answer
+host google.com§Simple DNS lookup
+systemctl enable --now firewalld§Start firewall
+firewall-cmd --state§Check firewall running
+firewall-cmd --get-active-zones§Show active zones
+firewall-cmd --list-all§Show current rules
+firewall-cmd --add-service=http§Allow HTTP (temporary)
+firewall-cmd --add-service=http --permanent§Allow HTTP (permanent)
+firewall-cmd --add-port=8080/tcp --permanent§Open port 8080
+firewall-cmd --remove-service=http --permanent§Remove HTTP rule
+firewall-cmd --reload§Apply permanent rules
+firewall-cmd --get-services§List known services
+firewall-cmd --runtime-to-permanent§Save current rules
+firewall-cmd --add-rich-rule='rule family=ipv4 source address=10.0.0.0/24 accept' --permanent§Allow a network
+firewall-cmd --zone=public --change-interface=eth0 --permanent§Move interface to zone`],
+["🔑","#a78bfa","SSH & Remote Access","Log in and copy safely.",`ssh user@server§Log in to server
+ssh -p 2222 user@server§Use another port
+ssh user@server 'uptime'§Run one command remotely
+ssh-keygen -t ed25519§Create SSH key pair
+ssh-copy-id user@server§Install key on server
+ssh -i ~/.ssh/key user@server§Use a specific key
+ssh -L 8080:localhost:80 user@server§Local port tunnel
+cat /etc/ssh/sshd_config§View SSH server config
+sshd -t§Test SSH config
+systemctl restart sshd§Apply SSH changes
+semanage port -a -t ssh_port_t -p tcp 2222§Allow SSH on port 2222
+firewall-cmd --add-port=2222/tcp --permanent§Open the new port
+ssh-agent bash§Start key agent
+ssh-add ~/.ssh/id_ed25519§Add key to agent
+ssh-keyscan server§Fetch server host key`],
+["🧿","#fbbf24","SELinux","Extra security labels on files and programs.",`getenforce§Show SELinux mode
+sestatus§Show SELinux status
+setenforce 0§Permissive until reboot
+setenforce 1§Enforcing until reboot
+cat /etc/selinux/config§View permanent mode
+ls -Z /var/www/html§Show file contexts
+ps -eZ§Show process contexts
+id -Z§Show your context
+semanage fcontext -a -t httpd_sys_content_t "/web(/.*)?"§Set context rule
+restorecon -Rv /web§Apply context rules
+chcon -t httpd_sys_content_t file§Temporary context change
+getsebool -a§List booleans
+setsebool -P httpd_can_network_connect on§Set boolean permanently
+ausearch -m avc -ts recent§Find SELinux denials
+sealert -a /var/log/audit/audit.log§Explain denials`],
+["🥾","#34d399","Boot, Rescue & Tuning","Fix a broken boot and tune the system.",`grub2-mkconfig -o /boot/grub2/grub.cfg§Rebuild GRUB config
+grubby --default-kernel§Show default kernel
+grubby --info=ALL§List kernels
+mount -o remount,rw /sysroot§Rescue: make root writable
+chroot /sysroot§Rescue: enter system
+touch /.autorelabel§Relabel SELinux on boot
+tuned-adm profile throughput-performance§Apply tuning profile
+sysctl -a§Show kernel settings
+sysctl -w net.ipv4.ip_forward=1§Change setting now
+echo "vm.swappiness=10" > /etc/sysctl.d/99-x.conf§Make setting permanent`],
+["🐳","#38bdf8","Containers: Podman","Run apps in containers on RHEL.",`dnf install -y container-tools§Install container tools
+podman pull registry.access.redhat.com/ubi9/ubi§Download image
+podman images§List images
+podman search httpd§Search images
+podman run -d --name web -p 8080:80 nginx§Run container
+podman ps§Running containers
+podman ps -a§All containers
+podman logs web§Container logs
+podman exec -it web bash§Shell inside container
+podman stop web§Stop container
+podman rm web§Delete container
+podman rmi nginx§Delete image
+podman run -v /data:/data:Z ubi9§Mount folder with SELinux label
+podman generate systemd --new --name web > ~/.config/systemd/user/web.service§Make systemd unit
+loginctl enable-linger ravi§Keep user services running`]
+];
+var n=0,out=document.getElementById("modules"),toc=document.getElementById("toc");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+M.forEach(function(m,i){
+ var d=el("details","module");d.id="m"+(i+1);d.style.setProperty("--c",m[1]);d.open=i<1;
+ var s=el("summary");var rows=m[4].split("\n");
+ s.appendChild(el("span","module-icon",m[0]));s.appendChild(el("span","module-title",(i+1)+". "+m[2]));s.appendChild(el("span","module-count",rows.length+" commands"));s.appendChild(el("span","chevron","＋"));d.appendChild(s);
+ var b=el("div","module-body");b.appendChild(el("p","module-intro",m[3]));
+ rows.forEach(function(r){var p=r.split("§");n++;var t=el("div","cmd");t.appendChild(el("b",null,n));
+  var c=el("code",null,p[0]);t.appendChild(c);t.appendChild(el("em",null,p[1]));
+  var bt=el("button","copy","Copy");bt.type="button";
+  bt.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(c.textContent).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy"},1500)})}};
+  t.appendChild(bt);b.appendChild(t)});
+ d.appendChild(b);out.appendChild(d);
+ var a=el("a",null,m[2]);a.href="#m"+(i+1);a.style.setProperty("--c",m[1]);a.insertBefore(el("i"),a.firstChild);toc.appendChild(a);
+ a.onclick=function(){d.open=true};
+});
+document.getElementById("find").addEventListener("input",function(){
+ var q=this.value.toLowerCase();
+ document.querySelectorAll(".module").forEach(function(d){var any=false;
+  d.querySelectorAll(".cmd").forEach(function(r){var h=!q||r.textContent.toLowerCase().indexOf(q)>-1;r.style.display=h?"":"none";if(h)any=true});
+  d.style.display=any?"":"none";if(q&&any)d.open=true});
+});
+var tg=document.querySelector(".menu-toggle"),nv=document.querySelector(".main-nav");
+tg.onclick=function(){var o=nv.classList.toggle("open");tg.setAttribute("aria-expanded",o)};
+document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
