@@ -1,21 +1,389 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Learn networking from first principles through VLANs, routing, services, diagnostics and topology labs."><meta name="theme-color" content="#07111f"><title>Enterprise Networking | Cybertech Learning</title>
-<link rel="icon" href="../assets/images/favicon.svg"><link rel="stylesheet" href="../assets/css/style.css"></head>
+<meta name="description" content="Learn networking with simple diagrams: Cisco switch and router configuration, VLAN, STP, OSPF, NAT, ACL, firewall rules and 100 troubleshooting steps."><meta name="theme-color" content="#0a0b1e"><title>Networking: Switch, Router, OSPF &amp; Firewall | Cybertech Learning</title>
+<link rel="icon" href="../my-portfolio/courses
+/networking.html">
+<style>
+:root{--bg:#0a0b1e;--card:#12142e;--tx:#eaf0ff;--mu:#a9b2d6;--ln:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 85% -5%,#3b1d6e66,transparent),radial-gradient(800px 500px at -5% 25%,#0b4f6c66,transparent),var(--bg)}
+a{color:inherit;text-decoration:none}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:#0a0b1eee;backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a855f7,#f43f5e);font-size:.9rem;color:#fff}
+.brand b{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{display:block;font-size:.62rem;color:var(--mu);font-weight:500}
+.main-nav{display:flex;gap:6px}.main-nav a{padding:8px 14px;border-radius:99px;color:var(--mu);font-size:.95rem}.main-nav a:hover{color:#fff;background:#ffffff14}
+.main-nav .nav-cta{color:#fff;font-weight:600;background:linear-gradient(90deg,#06b6d4,#a855f7)}
+.menu-toggle{display:none;background:none;border:1px solid var(--ln);color:#fff;border-radius:10px;font-size:1.2rem;padding:6px 12px}
+.page-hero{padding:50px 5vw 36px;border-bottom:1px solid var(--ln)}.page-hero-inner{max-width:1200px;margin:auto}
+.back-link{color:var(--mu);font-size:.9rem}.eyebrow{display:inline-block;margin:16px 0 8px;padding:4px 14px;border-radius:99px;font-size:.85rem;font-weight:600;color:#67e8f9;background:#06b6d422;border:1px solid #06b6d455}
+.title-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.course-icon{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#f43f5e,#f59e0b);box-shadow:0 10px 40px #f43f5e55}
+h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#67e8f9,#c084fc,#fb7185,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title-row p{margin:8px 0 0;max-width:740px;color:var(--mu);font-size:1.1rem}
+.page-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.page-meta span{padding:6px 14px;border-radius:10px;background:#ffffff10;border:1px solid var(--ln);font-size:.9rem}
+.content-layout{max-width:1200px;margin:auto;padding:32px 5vw 60px;display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start}
+.side{position:sticky;top:88px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--ln)}
+.side h3{margin:0 0 10px}.toc{display:grid;gap:2px;max-height:65vh;overflow:auto}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:.9rem;color:var(--mu)}.toc a:hover{background:#ffffff12;color:#fff}.toc i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.side-link{display:block;margin-top:14px;color:#67e8f9;font-weight:600}
+.howto{margin-bottom:22px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#0e749044,#6d28d944);border:1px solid var(--ln)}
+.howto h2{margin:0 0 6px}.howto p{margin:6px 0;color:#d5def8}
+.module{margin-bottom:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card) 60%);scroll-margin-top:90px}
+.module summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none}.module summary::-webkit-details-marker{display:none}
+.module-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;font-size:1.5rem;background:var(--c)}
+.module-title{flex:1;font-size:1.2rem;font-weight:700}.module-count{font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.chevron{font-size:1.3rem;color:var(--c);transition:transform .2s}.module[open] .chevron{transform:rotate(45deg)}
+.module-body{padding:0 18px 20px}.module-intro{margin:0 0 14px;color:var(--mu)}
+.topic{margin-bottom:12px;padding:14px 16px;border-radius:14px;background:#ffffff0a;border-left:4px solid var(--c)}
+.topic h4{margin:0 0 4px;font-size:1.05rem}.topic h4 span{display:inline-block;min-width:34px;margin-right:6px;padding:0 8px;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.85rem;text-align:center}
+.topic p{margin:0 0 10px;color:#cfd8f6}
+.code{position:relative}.code pre{margin:0;padding:14px;border-radius:10px;background:#05060f;border:1px solid var(--ln);overflow-x:auto;font-size:.84rem;line-height:1.55;color:#d8e2ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;top:6px;right:6px;cursor:pointer;font-size:.75rem;padding:3px 10px;border-radius:8px;border:1px solid var(--ln);background:#ffffff18;color:#fff}.copy:hover{background:var(--c);color:#0a0b1e}
+.next-step{margin-top:26px;padding:28px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#0e7490aa,#6d28d9aa,#be123caa);border:1px solid var(--ln)}
+.next-step h3{margin:0 0 6px;font-size:1.5rem}.button{display:inline-block;margin-top:8px;padding:12px 26px;border-radius:99px;font-weight:700;color:#0a0b1e;background:linear-gradient(90deg,#fde047,#fb923c)}
+.footer{padding:40px 5vw 24px;border-top:1px solid var(--ln);background:#070817}.footer-top{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer p{color:var(--mu);max-width:420px;font-size:.92rem}.footer h4{margin:0 0 10px;color:#67e8f9}.footer-top a:not(.brand){display:block;color:var(--mu);padding:3px 0}.footer-top a:not(.brand):hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mu);font-size:.85rem}
+@media(max-width:900px){.content-layout,.footer-top{grid-template-columns:1fr}.side{position:static}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:5vw;right:5vw;top:64px;flex-direction:column;padding:12px;border-radius:16px;background:#12142e;border:1px solid var(--ln)}.main-nav.open{display:flex}.module-count{display:none}}
+#find{width:100%;margin-top:10px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:#05060f;color:#fff;font:inherit}
+.cmd{display:grid;grid-template-columns:34px minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;margin-bottom:6px;border-radius:10px;background:#ffffff09}
+.cmd:hover{background:#ffffff15}.cmd b{display:block;text-align:center;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.78rem}
+.cmd code{padding:5px 10px;border-radius:8px;background:#05060f;color:#d8e2ff;font-size:.84rem;white-space:pre;overflow-x:auto}
+.cmd em{font-style:normal;color:#cfd8f6;font-size:.92rem}.cmd .copy{position:static}
+@media(max-width:700px){.cmd{grid-template-columns:34px 1fr auto}.cmd em{grid-column:2/4}}
+.diagram{margin:0 0 16px;padding:14px;border-radius:14px;background:#05060f;border:1px solid var(--ln)}
+</style></head>
 <body id="top">
 <header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
+  <a class="brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning <span>↗</span></a></nav>
+  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning ↗</a></nav>
 </header><main>
-<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><span class="eyebrow">TCP/IP • Switching • Routing</span><div class="course-title-row"><span class="course-icon large">⌁</span><div><h1>Enterprise Networking</h1><p>Learn networking from first principles through VLANs, routing, services, diagnostics and topology labs.</p></div></div><div class="page-meta"><span>◈ Beginner → Advanced</span><span>▤ 5 modules</span><span>✓ Self-paced curriculum</span></div></div></section>
-<section class="content-layout"><aside class="course-sidebar"><div class="sidebar-sticky"><span class="eyebrow">IN THIS PATH</span><h3>Curriculum</h3><p>Open a module to explore its topics.</p><div class="progress-box"><div class="progress-head"><span>My topic progress</span><b class="progress-value">0%</b></div><div class="progress-track"><i class="progress-fill"></i></div><small>Progress is saved in this browser.</small></div><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
-<div class="curriculum"><div class="curriculum-head"><div><span class="eyebrow">STRUCTURED CURRICULUM</span><h2>Learn step by step.</h2></div><button class="outline-button mark-all">Mark all topics complete</button></div><details class="module" open><summary><span class="module-num">01</span><span class="module-title">Networking Foundations</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>LAN, WAN, MAN and network topologies</li><li>Client-server and peer-to-peer models</li><li>OSI model and TCP/IP model</li><li>Ethernet frames and MAC addresses</li><li>IPv4 addressing, masks and CIDR</li><li>Private, public, loopback and link-local ranges</li><li>IPv6 fundamentals</li><li>Default gateway and routing table concepts</li></ul></div></details><details class="module" open><summary><span class="module-num">02</span><span class="module-title">Protocols &amp; Core Services</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>TCP versus UDP and ports</li><li>ARP, ICMP and DHCP</li><li>DNS resolution and record types</li><li>HTTP, HTTPS, TLS and certificates</li><li>SSH, SFTP, FTP and file transfer</li><li>NTP, SNMP and syslog</li><li>Common ports and service mapping</li><li>Packet flow and encapsulation</li></ul></div></details><details class="module" open><summary><span class="module-num">03</span><span class="module-title">Switching &amp; VLANs</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Switch operation and MAC address learning</li><li>Access and trunk ports</li><li>802.1Q VLAN tagging</li><li>VLAN planning and segmentation</li><li>Inter-VLAN routing concepts</li><li>Spanning Tree Protocol fundamentals</li><li>Link aggregation and redundancy</li><li>Port security and switch troubleshooting</li></ul></div></details><details class="module" open><summary><span class="module-num">04</span><span class="module-title">Routing &amp; WAN Concepts</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Static routes and default routes</li><li>Routing table interpretation</li><li>Dynamic routing overview</li><li>OSPF areas and neighbor concepts</li><li>NAT and PAT concepts</li><li>VPN fundamentals</li><li>Redundancy and high availability</li><li>Routing loop and reachability diagnosis</li></ul></div></details><details class="module" open><summary><span class="module-num">05</span><span class="module-title">Troubleshooting &amp; Practical Labs</span><span class="module-count">8 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Structured troubleshooting methodology</li><li>ipconfig, ip, ping and traceroute</li><li>nslookup and dig for DNS checks</li><li>ss and netstat for socket checks</li><li>tcpdump and Wireshark packet analysis</li><li>DHCP, DNS and gateway failure scenarios</li><li>Build VLAN and routing topologies in Packet Tracer</li><li>Document topology, addressing and test evidence</li></ul></div></details>
-<div class="next-step"><span class="eyebrow">KEEP BUILDING</span><h3>Knowledge becomes skill through practice.</h3><p>Set up a disposable lab, make one change at a time, verify the outcome and document your findings.</p><a class="button button-primary" href="../courses/labs.html">Open practical labs ↗</a></div>
+<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><br><span class="eyebrow">Switch • Router • OSPF • Firewall • Troubleshooting</span><div class="title-row"><span class="course-icon">🌐</span><div><h1>Networking &amp; Cisco Configuration</h1><p>See how networks are built, then configure them: switches, VLANs, routers, OSPF, NAT, ACLs and firewalls. Every topic has copy-ready commands, and 100 step-by-step fixes help you solve real network problems.</p></div></div><div class="page-meta"><span>◈ Zero → Advanced</span><span>▤ 16 modules</span><span>⌨ 6 diagrams</span><span>✔ 100+ troubleshooting steps</span><span>✓ Self-paced</span></div></div></section>
+<section class="content-layout"><aside><div class="side"><h3>Modules</h3><nav class="toc" id="toc"></nav><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
+<div class="curriculum">
+<div class="howto"><h2>How to practise</h2><p><b>1.</b> Use Cisco Packet Tracer, GNS3 or EVE-NG. Never test on a live network.</p><p><b>2.</b> Type <code>enable</code> then <code>configure terminal</code> before configuration commands. Commands like <code>show</code> run in privileged mode (#).</p><p><b>3.</b> Names, VLAN numbers and IPs (like <code>192.168.10.0</code>) are examples. Change them to match your lab.</p><p><b>4.</b> Save with <code>write memory</code> when the lab works. Be careful with <code>erase startup-config</code>, <code>reload</code> and <code>debug</code> on real devices.</p><input id="find" type="search" placeholder="Search commands and fixes, e.g. ospf, vlan, nat, firewall..." aria-label="Search"></div><div id="modules"></div>
+<div class="next-step"><h3>Build it. Break it. Fix it.</h3><p>Type each command yourself, read the output and learn what changed.</p><a class="button" href="../courses/labs.html">Open practical labs ↗</a></div>
 </div></section></main>
 <footer class="footer">
- <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
- <div><h4>Explore</h4><a href="courses/linux.html">Linux & RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
+ <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
+ <div><h4>Explore</h4><a href="courses/linux.html">Linux &amp; RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
  <div><h4>Resources</h4><a href="courses/labs.html">Practical labs</a><a href="courses/docs.html">Documentation</a><a href="about.html">About the platform</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
  <div class="footer-bottom"><span>© <span id="year"></span> Cybertech Learning</span><span>Built for learning • No paid course claims</span><a href="#top">Back to top ↑</a></div>
-</footer><script src="../assets/js/config.js"></script><script src="../assets/js/app.js"></script></body></html>
+</footer>
+<script>
+var D={"D1": "<svg viewBox=\"0 0 800 260\" role=\"img\" aria-label=\"VLAN and trunk between two switches\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"70\" y1=\"50\" x2=\"250\" y2=\"130\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"70\" y1=\"210\" x2=\"250\" y2=\"130\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"250\" y1=\"130\" x2=\"550\" y2=\"130\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"730\" y1=\"50\" x2=\"550\" y2=\"130\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"730\" y1=\"210\" x2=\"550\" y2=\"130\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"12.0\" y=\"27.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"70\" y=\"47\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC-A</text><text x=\"70\" y=\"63\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">VLAN 10</text><rect x=\"12.0\" y=\"187.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"70\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC-B</text><text x=\"70\" y=\"223\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">VLAN 20</text><rect x=\"192.0\" y=\"107.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#a78bfa\" stroke-width=\"2.5\"/><text x=\"250\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">SW1</text><rect x=\"492.0\" y=\"107.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#a78bfa\" stroke-width=\"2.5\"/><text x=\"550\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">SW2</text><rect x=\"672.0\" y=\"27.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"730\" y=\"47\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC-C</text><text x=\"730\" y=\"63\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">VLAN 10</text><rect x=\"672.0\" y=\"187.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"730\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC-D</text><text x=\"730\" y=\"223\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">VLAN 20</text><text x=\"150.0\" y=\"83.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">Fa0/1</text><text x=\"150.0\" y=\"182.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">Fa0/2</text><text x=\"400.0\" y=\"120.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">Trunk Fa0/24 carries VLAN 10 and 20</text><text x=\"650.0\" y=\"83.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">Fa0/1</text><text x=\"650.0\" y=\"182.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">Fa0/2</text><text x=\"400\" y=\"250\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">Same VLAN on different switches can talk. Different VLANs need a router.</text></svg>", "D2": "<svg viewBox=\"0 0 800 230\" role=\"img\" aria-label=\"Two routers with static routes\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"70\" y1=\"100\" x2=\"270\" y2=\"100\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"270\" y1=\"100\" x2=\"530\" y2=\"100\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"530\" y1=\"100\" x2=\"730\" y2=\"100\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"12.0\" y=\"77.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"70\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC1</text><text x=\"70\" y=\"113\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.1.10</text><rect x=\"212.0\" y=\"77.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"270\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">R1</text><text x=\"270\" y=\"113\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">g0/0 .1  g0/1 .1</text><rect x=\"472.0\" y=\"77.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"530\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">R2</text><text x=\"530\" y=\"113\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">g0/0 .2  g0/1 .1</text><rect x=\"672.0\" y=\"77.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"730\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC2</text><text x=\"730\" y=\"113\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">10.0.2.10</text><text x=\"170.0\" y=\"88.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">LAN 192.168.1.0/24</text><text x=\"400.0\" y=\"88.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">10.0.12.0/30</text><text x=\"630.0\" y=\"88.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">LAN 10.0.2.0/24</text><text x=\"400\" y=\"175\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">R1: ip route 10.0.2.0 255.255.255.0 10.0.12.2</text><text x=\"400\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">R2: ip route 192.168.1.0 255.255.255.0 10.0.12.1</text></svg>", "D3": "<svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"Router on a stick\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"80\" y1=\"50\" x2=\"300\" y2=\"120\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"80\" y1=\"190\" x2=\"300\" y2=\"120\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"120\" x2=\"560\" y2=\"120\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"22.0\" y=\"27.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"80\" y=\"47\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC VLAN 10</text><text x=\"80\" y=\"63\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.10.10</text><rect x=\"22.0\" y=\"167.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"80\" y=\"187\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">PC VLAN 20</text><text x=\"80\" y=\"203\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.20.10</text><rect x=\"242.0\" y=\"97.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#a78bfa\" stroke-width=\"2.5\"/><text x=\"300\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">SW1</text><rect x=\"502.0\" y=\"97.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"560\" y=\"117\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">R1</text><text x=\"560\" y=\"133\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">g0/0.10  g0/0.20</text><text x=\"185.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">access VLAN 10</text><text x=\"185.0\" y=\"169.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">access VLAN 20</text><text x=\"430.0\" y=\"110.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">Trunk (one cable)</text><text x=\"560\" y=\"170\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">g0/0.10 = 192.168.10.1   g0/0.20 = 192.168.20.1</text><text x=\"560\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">These are the PC gateways</text></svg>", "D4": "<svg viewBox=\"0 0 800 275\" role=\"img\" aria-label=\"Three routers in OSPF area 0\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"400\" y1=\"55\" x2=\"170\" y2=\"205\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"400\" y1=\"55\" x2=\"630\" y2=\"205\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"205\" x2=\"630\" y2=\"205\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"400\" y1=\"55\" x2=\"640\" y2=\"55\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"205\" x2=\"50\" y2=\"120\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"630\" y1=\"205\" x2=\"750\" y2=\"120\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"342.0\" y=\"32.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"400\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">R1</text><text x=\"400\" y=\"68\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">RID 1.1.1.1</text><rect x=\"112.0\" y=\"182.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"170\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">R2</text><text x=\"170\" y=\"218\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">RID 2.2.2.2</text><rect x=\"572.0\" y=\"182.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"630\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">R3</text><text x=\"630\" y=\"218\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">RID 3.3.3.3</text><rect x=\"590.0\" y=\"32.0\" width=\"100\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"640\" y=\"52\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">LAN1</text><text x=\"640\" y=\"68\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.1.0/24</text><rect x=\"0.0\" y=\"97.0\" width=\"100\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"50\" y=\"117\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">LAN2</text><text x=\"50\" y=\"133\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.2.0/24</text><rect x=\"700.0\" y=\"97.0\" width=\"100\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"750\" y=\"117\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">LAN3</text><text x=\"750\" y=\"133\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.3.0/24</text><text x=\"255.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">10.0.12.0/30</text><text x=\"545.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">10.0.13.0/30</text><text x=\"400.0\" y=\"197.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">10.0.23.0/30</text><text x=\"400\" y=\"150\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">Area 0 (backbone)</text><text x=\"400\" y=\"262\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">All links in area 0. Neighbours must match subnet, area, hello and dead timers.</text></svg>", "D5": "<svg viewBox=\"0 0 820 275\" role=\"img\" aria-label=\"Firewall with DMZ\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"80\" y1=\"135\" x2=\"300\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"135\" x2=\"570\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"135\" x2=\"570\" y2=\"220\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"570\" y1=\"220\" x2=\"750\" y2=\"220\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"22.0\" y=\"112.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"80\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">Internet</text><rect x=\"242.0\" y=\"112.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#f87171\" stroke-width=\"2.5\"/><text x=\"300\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">Firewall</text><text x=\"300\" y=\"148\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">outside / dmz / inside</text><rect x=\"512.0\" y=\"27.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fb923c\" stroke-width=\"2.5\"/><text x=\"570\" y=\"47\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">Web server</text><text x=\"570\" y=\"63\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">10.1.1.5</text><rect x=\"512.0\" y=\"197.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#a78bfa\" stroke-width=\"2.5\"/><text x=\"570\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">LAN switch</text><rect x=\"692.0\" y=\"197.0\" width=\"116\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#34d399\" stroke-width=\"2.5\"/><text x=\"750\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">LAN PC</text><text x=\"750\" y=\"233\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#a9b2d6\">192.168.1.10</text><text x=\"190.0\" y=\"125.0\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">outside</text><text x=\"425.0\" y=\"82.5\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">DMZ 10.1.1.0/24</text><text x=\"415.0\" y=\"193.5\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#cfd8f6\">inside</text><text x=\"410\" y=\"264\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">Rule idea: Internet to DMZ web 443 allowed. Internet to inside denied. Inside to anywhere allowed.</text></svg>", "D6": "<svg viewBox=\"0 0 760 190\" role=\"img\" aria-label=\"Troubleshooting order\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"110\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"290\" y1=\"50\" x2=\"470\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"470\" y1=\"50\" x2=\"650\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"650\" y1=\"50\" x2=\"650\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"650\" y1=\"135\" x2=\"470\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"470\" y1=\"135\" x2=\"290\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"290\" y1=\"135\" x2=\"110\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"35.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"110\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">1 Cable and link</text><rect x=\"215.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"290\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">2 VLAN and trunk</text><rect x=\"395.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"470\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">3 IP address</text><rect x=\"575.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"650\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">4 Gateway</text><rect x=\"575.0\" y=\"112.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"650\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">5 Routing</text><rect x=\"395.0\" y=\"112.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"470\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">6 ACL / firewall</text><rect x=\"215.0\" y=\"112.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"290\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">7 DNS</text><rect x=\"35.0\" y=\"112.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"110\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#eaf0ff\">8 Service or app</text><text x=\"380\" y=\"180\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">Follow the order. Fix the lowest broken layer first.</text></svg>"};
+var M=[
+["🖥️","#22d3ee","Cisco CLI Basics","Know the modes first: user (>), privileged (#), global config ((config)#).","enable§Go to privileged mode (#)\nconfigure terminal§Go to global config mode\nexit§Go back one level\nend§Return to privileged mode\ndisable§Back to user mode\nshow running-config§Show active config\nshow startup-config§Show saved config\ncopy running-config startup-config§Save config\nwrite memory§Save config (short)\nshow version§Show IOS, uptime, hardware\nshow ip interface brief§Interface IPs and status\nshow interfaces§Detailed interface info\nshow clock§Show device time\nreload§Restart the device\nerase startup-config§Delete saved config (lab only)",""],
+["🔧","#a78bfa","Switch Basic Setup & SSH","Name the switch, protect it and allow remote login.",`hostname SW1§Set device name
+no ip domain-lookup§Stop DNS lookup on typing mistakes
+enable secret Cisco@123§Encrypted privilege password
+service password-encryption§Hide plain passwords in config
+banner motd #Authorized access only#§Login warning message
+line console 0§Open console line
+logging synchronous§Stop log messages cutting your typing
+exec-timeout 10 0§Auto logout after 10 minutes
+username admin secret Admin@123§Create local user
+ip domain-name lab.local§Set domain name
+crypto key generate rsa modulus 2048§Create SSH keys
+ip ssh version 2§Use SSH version 2
+line vty 0 15§Open remote login lines
+transport input ssh§Allow only SSH (no telnet)
+login local§Use local usernames
+interface vlan 1§Open management interface
+ip address 192.168.1.2 255.255.255.0§Set management IP
+no shutdown§Turn interface on
+ip default-gateway 192.168.1.1§Set gateway on switch`,""],
+["🏷️","#fbbf24","VLAN & Trunk","VLANs split one switch into separate networks. A trunk carries many VLANs on one cable.",`vlan 10§Create VLAN 10
+name SALES§Name the VLAN
+vlan 20§Create VLAN 20
+name HR§Name the VLAN
+interface fastEthernet0/1§Select a port
+switchport mode access§Make port an access port
+switchport access vlan 10§Put port in VLAN 10
+interface range fa0/1-10§Select many ports at once
+switchport mode trunk§Make port a trunk
+switchport trunk encapsulation dot1q§Use 802.1Q (older switches)
+switchport trunk allowed vlan 10,20§Allow only these VLANs on trunk
+switchport trunk native vlan 99§Set native VLAN
+switchport nonegotiate§Turn off DTP negotiation
+switchport voice vlan 150§Voice VLAN for IP phones
+show vlan brief§List VLANs and ports
+show interfaces trunk§Show trunk ports
+show interfaces fa0/1 switchport§Port VLAN details
+no vlan 20§Delete VLAN`,"D1"],
+["🌳","#34d399","STP & EtherChannel","STP stops loops. EtherChannel joins cables into one fast link.",`spanning-tree mode rapid-pvst§Use Rapid PVST
+spanning-tree vlan 10 root primary§Make this switch root bridge
+spanning-tree vlan 10 priority 4096§Set priority manually
+spanning-tree portfast§Fast start for PC ports
+spanning-tree bpduguard enable§Shut port if BPDU arrives
+spanning-tree guard root§Protect the root bridge
+show spanning-tree§Show STP status
+show spanning-tree vlan 10§STP for one VLAN
+show spanning-tree summary§STP summary
+interface range fa0/23-24§Select two ports
+channel-group 1 mode active§Bundle using LACP
+channel-group 1 mode desirable§Bundle using PAgP
+interface port-channel 1§Open the bundle
+switchport mode trunk§Make the bundle a trunk
+show etherchannel summary§Check bundles
+port-channel load-balance src-dst-ip§Choose load-balance method`,""],
+["🛡️","#f87171","Switch Port Security","Protect ports from strangers and attacks.",`switchport port-security§Turn on port security
+switchport port-security maximum 2§Allow 2 MAC addresses
+switchport port-security mac-address sticky§Learn MACs automatically
+switchport port-security violation shutdown§Shut port on violation
+show port-security interface fa0/2§Check port security
+errdisable recovery cause psecure-violation§Auto-recover the port
+shutdown§Turn a port off
+interface range fa0/11-20§Select unused ports (then shutdown)
+ip dhcp snooping§Block rogue DHCP servers
+ip dhcp snooping vlan 10§Enable on VLAN 10
+ip dhcp snooping trust§Trust the uplink port
+ip arp inspection vlan 10§Stop ARP spoofing
+storm-control broadcast level 20§Limit broadcast storms
+show ip dhcp snooping binding§Show DHCP bindings
+show interfaces status err-disabled§List err-disabled ports`,""],
+["🛣️","#38bdf8","Router Basics & Static Routing","A router connects different networks. Static routes are written by hand.",`interface gigabitEthernet0/0§Select router port
+ip address 192.168.1.1 255.255.255.0§Set interface IP
+no shutdown§Turn interface on
+description LAN to SW1§Label the port
+ip route 10.0.2.0 255.255.255.0 10.0.12.2§Static route via next hop
+ip route 0.0.0.0 0.0.0.0 10.0.12.2§Default route
+ip route 10.0.2.0 255.255.255.0 g0/1§Static route via exit port
+ip route 10.0.2.0 255.255.255.0 10.0.12.2 150§Floating backup route
+show ip route§Show routing table
+show ip route static§Show only static routes
+show ip route 10.0.2.0§Look up one route
+no ip route 10.0.2.0 255.255.255.0 10.0.12.2§Remove a route
+ipv6 unicast-routing§Turn on IPv6 routing
+ipv6 address 2001:db8:1::1/64§Set IPv6 address
+ipv6 route ::/0 2001:db8:12::2§IPv6 default route
+show ipv6 interface brief§IPv6 interface summary`,"D2"],
+["🔀","#f472b6","Inter-VLAN Routing","VLANs cannot talk to each other without a router or L3 switch.",`interface g0/0.10§Router-on-a-stick: sub-interface for VLAN 10
+encapsulation dot1Q 10§Tag with VLAN 10
+ip address 192.168.10.1 255.255.255.0§Gateway for VLAN 10
+interface g0/0.20§Sub-interface for VLAN 20
+encapsulation dot1Q 20§Tag with VLAN 20
+ip address 192.168.20.1 255.255.255.0§Gateway for VLAN 20
+ip routing§Enable routing on a Layer 3 switch
+interface vlan 10§Create SVI for VLAN 10
+no switchport§Make L3 switch port a routed port
+show ip interface brief§Check sub-interfaces and SVIs`,"D3"],
+["🧭","#fb923c","OSPF","OSPF is the most used routing protocol in companies. Routers share maps and find the best path.",`router ospf 1§Start OSPF process 1
+router-id 1.1.1.1§Set router ID
+network 10.0.12.0 0.0.0.3 area 0§Advertise a network
+network 192.168.1.0 0.0.0.255 area 0§Advertise LAN
+passive-interface g0/0§Do not send OSPF on LAN port
+default-information originate§Share default route
+ip ospf cost 50§Set link cost
+ip ospf priority 100§Make this router the DR
+ip ospf network point-to-point§No DR election needed
+auto-cost reference-bandwidth 1000§Fix cost for fast links
+area 1 stub§Make area 1 a stub area
+area 0 authentication message-digest§Turn on MD5 for area 0
+ip ospf message-digest-key 1 md5 Key123§Set MD5 key
+show ip ospf neighbor§Show neighbours
+show ip ospf interface brief§OSPF interfaces
+show ip protocols§Routing protocol summary
+show ip route ospf§Routes learned by OSPF
+show ip ospf database§Show link-state database
+clear ip ospf process§Restart OSPF process
+debug ip ospf adj§Watch adjacency (careful)`,"D4"],
+["📡","#2dd4bf","EIGRP, RIP & BGP","Other routing protocols you will meet at work.",`router eigrp 100§Start EIGRP AS 100
+network 10.0.0.0 0.255.255.255§Advertise in EIGRP
+no auto-summary§Turn off auto summary
+show ip eigrp neighbors§EIGRP neighbours
+show ip eigrp topology§EIGRP topology table
+router rip§Start RIP
+version 2§Use RIP version 2
+network 192.168.1.0§Advertise in RIP
+router bgp 65001§Start BGP AS 65001
+neighbor 203.0.113.2 remote-as 65002§Define BGP neighbour
+network 192.168.0.0 mask 255.255.0.0§Advertise a prefix in BGP
+show ip bgp summary§BGP neighbour summary
+show ip bgp§BGP table
+redistribute static§Share static routes into protocol`,""],
+["🏠","#a78bfa","DHCP, NAT & ACL","Give IPs automatically, share one public IP, and filter traffic.",`ip dhcp excluded-address 192.168.10.1 192.168.10.10§Reserve addresses
+ip dhcp pool VLAN10§Create DHCP pool
+network 192.168.10.0 255.255.255.0§Pool network
+default-router 192.168.10.1§Gateway for clients
+dns-server 8.8.8.8§DNS for clients
+ip helper-address 192.168.20.5§Relay DHCP to another network
+show ip dhcp binding§Show leased IPs
+ip nat inside§Mark inside interface
+ip nat outside§Mark outside interface
+ip nat inside source static 192.168.10.5 203.0.113.5§Static NAT
+access-list 1 permit 192.168.10.0 0.0.0.255§Match inside network
+ip nat inside source list 1 interface g0/1 overload§PAT: many PCs, one public IP
+show ip nat translations§Show NAT table
+access-list 10 permit 192.168.10.0 0.0.0.255§Standard ACL
+access-list 110 deny tcp any host 192.168.20.5 eq 23§Extended ACL: block Telnet
+access-list 110 permit ip any any§Allow the rest
+ip access-list extended WEB-ONLY§Create named ACL
+permit tcp any any eq 80§Allow HTTP
+ip access-group 110 in§Apply ACL on interface
+access-class 10 in§Limit who can use VTY lines
+show access-lists§Show ACLs and hit counts
+no access-list 110§Delete ACL`,""],
+["🔥","#f87171","Firewall Rules","Linux firewalld, iptables, nftables, ufw and Cisco ASA.",`firewall-cmd --list-all§firewalld: show rules
+firewall-cmd --add-service=http --permanent§Allow HTTP
+firewall-cmd --add-port=8080/tcp --permanent§Open a port
+firewall-cmd --add-rich-rule='rule family=ipv4 source address=10.0.0.5 drop' --permanent§Block one IP
+firewall-cmd --reload§Apply rules
+iptables -L -n -v§Show iptables rules
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT§Allow SSH
+iptables -A INPUT -s 10.0.0.5 -j DROP§Block an IP
+iptables -P INPUT DROP§Default deny incoming
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT§Allow reply traffic
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE§NAT for a Linux router
+iptables-save > /etc/iptables.rules§Save rules
+nft list ruleset§Show nftables rules
+nft add rule inet filter input tcp dport 22 accept§nftables: allow SSH
+ufw enable§Ubuntu firewall on
+ufw allow 22/tcp§ufw: allow SSH
+ufw deny from 10.0.0.5§ufw: block an IP
+ufw status verbose§ufw: show rules
+sysctl -w net.ipv4.ip_forward=1§Make Linux act as a router
+access-list OUTSIDE_IN extended permit tcp any host 10.1.1.5 eq 443§ASA: allow HTTPS to DMZ server
+access-group OUTSIDE_IN in interface outside§ASA: apply the rule`,"D5"],
+["⏱️","#fbbf24","Time, Logs, Discovery & HSRP","Services every network needs.",`ntp server 10.0.0.10§Sync time from NTP
+show ntp status§NTP status
+logging host 10.0.0.20§Send logs to syslog server
+service timestamps log datetime msec§Add time to logs
+snmp-server community public RO§SNMP read-only (lab only)
+cdp run§Turn on CDP
+show cdp neighbors§List Cisco neighbours
+lldp run§Turn on LLDP
+show lldp neighbors§List LLDP neighbours
+standby 1 ip 192.168.10.254§HSRP virtual gateway IP
+standby 1 priority 110§HSRP priority
+show standby brief§HSRP status`,""],
+["🔌","#38bdf8","Fix 1: Cable, Port, VLAN & Switch","Check from the bottom: cable first, then port, VLAN and trunk.",`show interfaces status§Port down? See status and speed
+show ip interface brief§Is the interface up/up?
+show interfaces fa0/1§Check errors, CRC, collisions
+show interfaces fa0/1 | include duplex§Duplex mismatch? Make both ends same
+speed 100§Fix speed mismatch on the port
+duplex full§Fix duplex mismatch
+no shutdown§Port admin down? Turn it on
+show interfaces status err-disabled§Port err-disabled? Find the reason
+errdisable recovery interval 60§Auto-recover err-disabled ports
+show vlan brief§Port in wrong VLAN? Check
+switchport access vlan 10§Fix: put port in the right VLAN
+show interfaces trunk§Trunk not working? Check allowed VLANs
+switchport trunk allowed vlan add 20§Add the missing VLAN to trunk
+show spanning-tree§Port blocking? Check STP
+show mac address-table§Where is the MAC learned?
+show mac address-table dynamic vlan 10§MACs in one VLAN
+clear mac address-table dynamic§Clear old MAC entries
+show cdp neighbors detail§Wrong cable? Check the neighbour
+show logging§Read logs for link flaps
+show etherchannel summary§Bundle down? Check flags P / D / I`,"D6","t"],
+["💻","#34d399","Fix 2: Host IP, Gateway & DNS","Test from the PC: own stack, gateway, internet by IP, then by name.",`ip a§No IP? Check address on interface
+ip link set eth0 up§Interface down? Bring it up
+ip route§No gateway? Check default route
+ip route add default via 192.168.1.1§Add the missing default route
+ping 127.0.0.1§Test own network stack
+ping 192.168.1.1§Test gateway (same network)
+ping 8.8.8.8§Test internet by IP
+ping google.com§IP works but name fails? DNS problem
+cat /etc/resolv.conf§Check DNS servers
+dig google.com§Test DNS lookup
+nmcli device status§Is NetworkManager managing the device?
+nmcli connection up lan§Reconnect the profile
+systemctl restart NetworkManager§Restart network service
+arp -n§ARP incomplete? Layer 2 problem
+ip neigh flush all§Clear ARP cache
+arping -I eth0 192.168.1.1§Test layer 2 reachability
+ip -s link§Check packet errors and drops
+ethtool eth0§Check link speed and duplex
+dhclient -v eth0§No DHCP address? Request again
+tcpdump -i eth0 icmp§Watch pings arriving`,"","t"],
+["🧭","#f472b6","Fix 3: Routing Problems","Ping works to the gateway but not to another network? Check routes.",`show ip route§Is a route to the destination present?
+show ip route 10.0.2.5§Which route matches this IP?
+traceroute 10.0.2.5§Where does the path stop?
+ping 10.0.2.5 source g0/0§Ping from the LAN interface
+show ip interface g0/0§Check IP and ACLs on the port
+show ip protocols§Which protocols and networks run?
+show running-config | section router§View routing config
+show ip route 0.0.0.0§Is there a default route?
+show arp§Is the next hop MAC known?
+show ip arp§Router ARP table
+ip route 10.0.2.0 255.255.255.0 10.0.12.2§Missing route? Add it
+no ip route 10.0.2.0 255.255.255.0 10.0.12.9§Wrong next hop? Remove it
+ip route 10.0.2.0 255.255.255.0 10.0.12.2 200§Add a backup (floating) route
+show ip route | include ^S§List only static routes
+show ip interface brief | include down§Find down interfaces
+debug ip packet§See packets live (lab only)
+undebug all§Stop all debugging
+terminal monitor§See debug output in SSH session
+show interfaces g0/1 | include rate§Check traffic load
+show ip route summary§Route count per protocol`,"","t"],
+["🧩","#fb923c","Fix 4: OSPF, NAT, DHCP & ACL","Neighbour will not come up? Compare subnet, area, timers and router ID.",`show ip ospf neighbor§No neighbour? Check subnet, area, timers
+show ip ospf interface g0/1§Check hello and dead timers and area
+show ip ospf interface brief§Is OSPF running on the port?
+show ip protocols§Is the network statement correct?
+debug ip ospf hello§Check hello mismatch
+debug ip ospf adj§Check adjacency problems
+show ip ospf database§Is the database complete?
+ip ospf hello-interval 10§Fix: match hello timers
+ip ospf dead-interval 40§Fix: match dead timers
+router-id 1.1.1.1§Duplicate router ID? Set a unique one
+clear ip ospf process§Apply the router ID change
+show ip nat translations§NAT working? See translations
+show ip nat statistics§Hits and misses of NAT
+debug ip nat§Watch NAT live (lab only)
+clear ip nat translation *§Clear the NAT table
+show ip dhcp pool§DHCP pool full or wrong?
+show ip dhcp conflict§Duplicate IP conflicts
+clear ip dhcp conflict *§Clear conflicts
+show access-lists§Do ACL hit counters increase?
+show ip interface g0/0 | include access list§Which ACL is on the interface?`,"","t"],
+["🚧","#2dd4bf","Fix 5: Firewall, DNS & Services","Network is fine but the app fails? Check firewall, port, DNS and SELinux.",`firewall-cmd --list-all§Is the port or service allowed?
+firewall-cmd --get-active-zones§Is the interface in the expected zone?
+firewall-cmd --add-service=https --permanent§Open a missing service
+firewall-cmd --reload§Apply the change
+iptables -L -n -v --line-numbers§See rules, hit counts, positions
+iptables -D INPUT 3§Delete a wrong rule by number
+iptables -I INPUT 1 -p tcp --dport 80 -j ACCEPT§Insert a rule at the top
+journalctl -k | grep -i drop§Kernel firewall drops
+ss -tulnp§Is the service listening on the port?
+curl -v http://server§Test HTTP connection
+nc -zv server 443§Test if TCP port is open
+telnet server 25§Test a port with telnet
+nmap -p 22,80,443 server§Scan common ports
+traceroute -T -p 443 server§Trace using TCP port 443
+mtr server§Live path and packet loss
+tcpdump -i eth0 port 53§Watch DNS traffic
+dig @8.8.8.8 example.com§Test with another DNS server
+getsebool httpd_can_network_connect§Is SELinux blocking the network?
+ausearch -m avc -ts recent§Find SELinux denials
+sysctl net.ipv4.ip_forward§Linux router not forwarding?`,"","t"]
+];
+var n=0,tdone=false,out=document.getElementById("modules"),toc=document.getElementById("toc");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+M.forEach(function(m,i){
+ var tr=m[6]==="t";if(tr&&!tdone){n=0;tdone=true}
+ var d=el("details","module");d.id="m"+(i+1);d.style.setProperty("--c",m[1]);d.open=i<1;
+ var s=el("summary");var rows=m[4].split("\n");
+ s.appendChild(el("span","module-icon",m[0]));s.appendChild(el("span","module-title",(i+1)+". "+m[2]));s.appendChild(el("span","module-count",rows.length+(tr?" steps":" commands")));s.appendChild(el("span","chevron","＋"));d.appendChild(s);
+ var b=el("div","module-body");b.appendChild(el("p","module-intro",m[3]));
+ if(m[5]&&D[m[5]]){var f=el("figure","diagram");f.innerHTML=D[m[5]];b.appendChild(f)}
+ rows.forEach(function(r){var p=r.split("§");n++;var t=el("div","cmd");t.appendChild(el("b",null,n));
+  var c=el("code",null,p[0]);t.appendChild(c);t.appendChild(el("em",null,p[1]));
+  var bt=el("button","copy","Copy");bt.type="button";
+  bt.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(c.textContent).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy"},1500)})}};
+  t.appendChild(bt);b.appendChild(t)});
+ d.appendChild(b);out.appendChild(d);
+ var a=el("a",null,m[2]);a.href="#m"+(i+1);a.style.setProperty("--c",m[1]);a.insertBefore(el("i"),a.firstChild);toc.appendChild(a);
+ a.onclick=function(){d.open=true};
+});
+document.getElementById("find").addEventListener("input",function(){
+ var q=this.value.toLowerCase();
+ document.querySelectorAll(".module").forEach(function(d){var any=false;
+  d.querySelectorAll(".cmd").forEach(function(r){var h=!q||r.textContent.toLowerCase().indexOf(q)>-1;r.style.display=h?"":"none";if(h)any=true});
+  d.style.display=any?"":"none";if(q&&any)d.open=true});
+});
+var tg=document.querySelector(".menu-toggle"),nv=document.querySelector(".main-nav");
+tg.onclick=function(){var o=nv.classList.toggle("open");tg.setAttribute("aria-expanded",o)};
+document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
