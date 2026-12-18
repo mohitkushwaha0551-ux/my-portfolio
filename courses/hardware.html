@@ -1,21 +1,416 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Understand enterprise server components, storage, firmware, remote management and hardware fault isolation."><meta name="theme-color" content="#07111f"><title>Hardware Engineering | Cybertech Learning</title>
-<link rel="icon" href="../assets/images/favicon.svg"><link rel="stylesheet" href="../assets/css/style.css"></head>
+<meta name="description" content="Server hardware basics, install steps, check commands and 200+ troubleshooting steps: not powering on, no display, boot failure, overheating, RAM, CPU, disk, RAID, PSU, NIC and BMC."><meta name="theme-color" content="#0a0b1e"><title>Server Hardware &amp; Troubleshooting | Cybertech Learning</title>
+<link rel="icon" href="../my-portfolio/courses
+/favicon.svg">
+<style>
+:root{--bg:#0a0b1e;--card:#12142e;--tx:#eaf0ff;--mu:#a9b2d6;--ln:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 85% -5%,#3b1d6e66,transparent),radial-gradient(800px 500px at -5% 25%,#0b4f6c66,transparent),var(--bg)}
+a{color:inherit;text-decoration:none}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:#0a0b1eee;backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a855f7,#f43f5e);font-size:.9rem;color:#fff}
+.brand b{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{display:block;font-size:.62rem;color:var(--mu);font-weight:500}
+.main-nav{display:flex;gap:6px}.main-nav a{padding:8px 14px;border-radius:99px;color:var(--mu);font-size:.95rem}.main-nav a:hover{color:#fff;background:#ffffff14}
+.main-nav .nav-cta{color:#fff;font-weight:600;background:linear-gradient(90deg,#06b6d4,#a855f7)}
+.menu-toggle{display:none;background:none;border:1px solid var(--ln);color:#fff;border-radius:10px;font-size:1.2rem;padding:6px 12px}
+.page-hero{padding:50px 5vw 36px;border-bottom:1px solid var(--ln)}.page-hero-inner{max-width:1200px;margin:auto}
+.back-link{color:var(--mu);font-size:.9rem}.eyebrow{display:inline-block;margin:16px 0 8px;padding:4px 14px;border-radius:99px;font-size:.85rem;font-weight:600;color:#67e8f9;background:#06b6d422;border:1px solid #06b6d455}
+.title-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.course-icon{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#f43f5e,#f59e0b);box-shadow:0 10px 40px #f43f5e55}
+h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#67e8f9,#c084fc,#fb7185,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title-row p{margin:8px 0 0;max-width:740px;color:var(--mu);font-size:1.1rem}
+.page-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.page-meta span{padding:6px 14px;border-radius:10px;background:#ffffff10;border:1px solid var(--ln);font-size:.9rem}
+.content-layout{max-width:1200px;margin:auto;padding:32px 5vw 60px;display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start}
+.side{position:sticky;top:88px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--ln)}
+.side h3{margin:0 0 10px}.toc{display:grid;gap:2px;max-height:65vh;overflow:auto}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:.9rem;color:var(--mu)}.toc a:hover{background:#ffffff12;color:#fff}.toc i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.side-link{display:block;margin-top:14px;color:#67e8f9;font-weight:600}
+.howto{margin-bottom:22px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#0e749044,#6d28d944);border:1px solid var(--ln)}
+.howto h2{margin:0 0 6px}.howto p{margin:6px 0;color:#d5def8}
+.module{margin-bottom:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card) 60%);scroll-margin-top:90px}
+.module summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none}.module summary::-webkit-details-marker{display:none}
+.module-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;font-size:1.5rem;background:var(--c)}
+.module-title{flex:1;font-size:1.2rem;font-weight:700}.module-count{font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.chevron{font-size:1.3rem;color:var(--c);transition:transform .2s}.module[open] .chevron{transform:rotate(45deg)}
+.module-body{padding:0 18px 20px}.module-intro{margin:0 0 14px;color:var(--mu)}
+.topic{margin-bottom:12px;padding:14px 16px;border-radius:14px;background:#ffffff0a;border-left:4px solid var(--c)}
+.topic h4{margin:0 0 4px;font-size:1.05rem}.topic h4 span{display:inline-block;min-width:34px;margin-right:6px;padding:0 8px;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.85rem;text-align:center}
+.topic p{margin:0 0 10px;color:#cfd8f6}
+.code{position:relative}.code pre{margin:0;padding:14px;border-radius:10px;background:#05060f;border:1px solid var(--ln);overflow-x:auto;font-size:.84rem;line-height:1.55;color:#d8e2ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;top:6px;right:6px;cursor:pointer;font-size:.75rem;padding:3px 10px;border-radius:8px;border:1px solid var(--ln);background:#ffffff18;color:#fff}.copy:hover{background:var(--c);color:#0a0b1e}
+.next-step{margin-top:26px;padding:28px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#0e7490aa,#6d28d9aa,#be123caa);border:1px solid var(--ln)}
+.next-step h3{margin:0 0 6px;font-size:1.5rem}.button{display:inline-block;margin-top:8px;padding:12px 26px;border-radius:99px;font-weight:700;color:#0a0b1e;background:linear-gradient(90deg,#fde047,#fb923c)}
+.footer{padding:40px 5vw 24px;border-top:1px solid var(--ln);background:#070817}.footer-top{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer p{color:var(--mu);max-width:420px;font-size:.92rem}.footer h4{margin:0 0 10px;color:#67e8f9}.footer-top a:not(.brand){display:block;color:var(--mu);padding:3px 0}.footer-top a:not(.brand):hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mu);font-size:.85rem}
+@media(max-width:900px){.content-layout,.footer-top{grid-template-columns:1fr}.side{position:static}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:5vw;right:5vw;top:64px;flex-direction:column;padding:12px;border-radius:16px;background:#12142e;border:1px solid var(--ln)}.main-nav.open{display:flex}.module-count{display:none}}
+#find{width:100%;margin-top:10px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:#05060f;color:#fff;font:inherit}
+.cmd{display:grid;grid-template-columns:34px minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;margin-bottom:6px;border-radius:10px;background:#ffffff09}
+.cmd:hover{background:#ffffff15}.cmd b{display:block;text-align:center;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.78rem}
+.cmd code{padding:5px 10px;border-radius:8px;background:#05060f;color:#d8e2ff;font-size:.84rem;white-space:pre;overflow-x:auto}
+.cmd em{font-style:normal;color:#cfd8f6;font-size:.92rem}.cmd .copy{position:static}
+@media(max-width:700px){.cmd{grid-template-columns:34px 1fr auto}.cmd em{grid-column:2/4}}
+.diagram{margin:0 0 16px;padding:14px;border-radius:14px;background:#05060f;border:1px solid var(--ln)}
+.cmd .act{font-weight:600;color:#fff;font-size:.93rem}
+</style></head>
 <body id="top">
 <header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
+  <a class="brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning <span>↗</span></a></nav>
+  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning ↗</a></nav>
 </header><main>
-<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><span class="eyebrow">Servers • RAID • IPMI • BMC</span><div class="course-title-row"><span class="course-icon large">⬡</span><div><h1>Hardware Engineering</h1><p>Understand enterprise server components, storage, firmware, remote management and hardware fault isolation.</p></div></div><div class="page-meta"><span>◈ Beginner → Advanced</span><span>▤ 5 modules</span><span>✓ Self-paced curriculum</span></div></div></section>
-<section class="content-layout"><aside class="course-sidebar"><div class="sidebar-sticky"><span class="eyebrow">IN THIS PATH</span><h3>Curriculum</h3><p>Open a module to explore its topics.</p><div class="progress-box"><div class="progress-head"><span>My topic progress</span><b class="progress-value">0%</b></div><div class="progress-track"><i class="progress-fill"></i></div><small>Progress is saved in this browser.</small></div><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
-<div class="curriculum"><div class="curriculum-head"><div><span class="eyebrow">STRUCTURED CURRICULUM</span><h2>Learn step by step.</h2></div><button class="outline-button mark-all">Mark all topics complete</button></div><details class="module" open><summary><span class="module-num">01</span><span class="module-title">Computer Hardware Foundations</span><span class="module-count">7 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Motherboard, chipset and buses</li><li>CPU sockets, cores, threads and generations</li><li>RAM types, DIMM form factors and channels</li><li>HDD, SATA SSD, NVMe and SAS overview</li><li>PSU, fans, heatsinks and airflow</li><li>PCIe slots, NICs and HBA cards</li><li>BIOS, UEFI, POST and boot sequence</li></ul></div></details><details class="module" open><summary><span class="module-num">02</span><span class="module-title">Enterprise Server Components</span><span class="module-count">7 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Rack units, rails, chassis and backplanes</li><li>Hot-swap drive bays and drive carriers</li><li>Memory population rules and channel balance</li><li>RAID controller and HBA differences</li><li>SAS expanders and storage paths</li><li>Redundant power and cooling design</li><li>Read server manuals and compatibility matrices</li></ul></div></details><details class="module" open><summary><span class="module-num">03</span><span class="module-title">RAID &amp; Storage</span><span class="module-count">7 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>RAID purpose, trade-offs and fault tolerance</li><li>RAID 0, 1, 5, 6 and 10 concepts</li><li>Hardware RAID versus software RAID</li><li>Virtual disks, hot spares and rebuild states</li><li>Degraded arrays and safe disk replacement workflow</li><li>SMART health and disk diagnostics</li><li>Backup is not the same as RAID</li></ul></div></details><details class="module" open><summary><span class="module-num">04</span><span class="module-title">IPMI, BMC &amp; Remote Management</span><span class="module-count">7 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>BMC and out-of-band management concepts</li><li>IPMI basics and ipmitool overview</li><li>Set and verify dedicated management network safely</li><li>Read sensor, chassis and event-log information</li><li>Remote power status and control concepts</li><li>Dell iDRAC and HPE iLO overview</li><li>Secure access, firmware and network isolation</li></ul></div></details><details class="module" open><summary><span class="module-num">05</span><span class="module-title">Firmware &amp; Troubleshooting</span><span class="module-count">7 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>BIOS/UEFI configuration and boot order</li><li>Firmware inventory and compatibility planning</li><li>POST codes and hardware event logs</li><li>Memory, CPU, fan, PSU and temperature alerts</li><li>Drive, RAID and controller fault isolation</li><li>ESD precautions and safe component handling</li><li>Escalation notes and preventive maintenance</li></ul></div></details>
-<div class="next-step"><span class="eyebrow">KEEP BUILDING</span><h3>Knowledge becomes skill through practice.</h3><p>Set up a disposable lab, make one change at a time, verify the outcome and document your findings.</p><a class="button button-primary" href="../courses/labs.html">Open practical labs ↗</a></div>
+<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><br><span class="eyebrow">Server • Parts • Install • Troubleshooting • Repair</span><div class="title-row"><span class="course-icon">🖥️</span><div><h1>Server Hardware &amp; Troubleshooting</h1><p>Learn what is inside a server, how to install it, and what to do step by step when it breaks: not powering on, no display, boot failure, overheating, RAM, CPU, disk, RAID, power and network faults.</p></div></div><div class="page-meta"><span>◈ Zero → Advanced</span><span>▤ 15 modules</span><span>⌨ 3 diagrams</span><span>✔ 220+ troubleshooting steps</span><span>✓ Self-paced</span></div></div></section>
+<section class="content-layout"><aside><div class="side"><h3>Modules</h3><nav class="toc" id="toc"></nav><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
+<div class="curriculum">
+<div class="howto"><h2>How to use this page</h2><p><b>1.</b> Safety first: switch off and unplug the server before opening it. Touch metal to remove static, or wear a wrist strap.</p><p><b>2.</b> Go in order. Fix power first, then POST, then boot, then the OS. Do one change at a time and test after each step.</p><p><b>3.</b> Steps that start with a grey code box are commands to type. Other steps are things you check or do with your hands.</p><p><b>4.</b> Disk and RAID commands change data. Check the device name and have a backup first. Slot numbers in examples (<code>/dev/sda</code>, <code>e252/s1</code>) will be different on your server.</p><input id="find" type="search" placeholder="Search steps, e.g. power, ram, raid, fan, boot..." aria-label="Search"></div><div id="modules"></div>
+<div class="next-step"><h3>Build it. Break it. Fix it.</h3><p>Type each command yourself, read the output and learn what changed.</p><a class="button" href="../courses/labs.html">Open practical labs ↗</a></div>
 </div></section></main>
 <footer class="footer">
- <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
- <div><h4>Explore</h4><a href="courses/linux.html">Linux & RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
+ <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL✦</span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
+ <div><h4>Explore</h4><a href="courses/linux.html">Linux &amp; RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
  <div><h4>Resources</h4><a href="courses/labs.html">Practical labs</a><a href="courses/docs.html">Documentation</a><a href="about.html">About the platform</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
  <div class="footer-bottom"><span>© <span id="year"></span> Cybertech Learning</span><span>Built for learning • No paid course claims</span><a href="#top">Back to top ↑</a></div>
-</footer><script src="../assets/js/config.js"></script><script src="../assets/js/app.js"></script></body></html>
+</footer>
+<script>
+var D={"D1": "<svg viewBox=\"0 0 830 125\" role=\"img\" aria-label=\"Server power chain\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"75\" y1=\"60\" x2=\"210\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"210\" y1=\"60\" x2=\"345\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"345\" y1=\"60\" x2=\"480\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"480\" y1=\"60\" x2=\"615\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"615\" y1=\"60\" x2=\"750\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"16.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"75\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Wall socket</text><rect x=\"151.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"210\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">UPS</text><rect x=\"286.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"345\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">PDU</text><rect x=\"421.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"480\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Server PSU</text><rect x=\"556.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"615\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Motherboard</text><rect x=\"691.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/><text x=\"750\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">CPU RAM Disks</text><text x=\"415\" y=\"115\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">No power? Test each box in order, from the wall to the board.</text></svg>", "D2": "<svg viewBox=\"0 0 760 190\" role=\"img\" aria-label=\"Server boot flow\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"110\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"290\" y1=\"50\" x2=\"470\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"470\" y1=\"50\" x2=\"650\" y2=\"50\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"650\" y1=\"50\" x2=\"650\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"650\" y1=\"135\" x2=\"470\" y2=\"135\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"35.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"110\" y=\"55\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Power on</text><rect x=\"215.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"290\" y=\"55\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">BIOS / POST</text><rect x=\"395.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"470\" y=\"55\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">RAID init</text><rect x=\"575.0\" y=\"27.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"650\" y=\"55\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Bootloader</text><rect x=\"575.0\" y=\"112.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"650\" y=\"140\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Kernel</text><rect x=\"395.0\" y=\"112.0\" width=\"150\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"470\" y=\"140\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Operating system</text><text x=\"380\" y=\"182\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">A failure at any box stops everything after it. Find the last box that worked.</text></svg>", "D3": "<svg viewBox=\"0 0 840 125\" role=\"img\" aria-label=\"Server airflow\" style=\"width:100%;height:auto;display:block;font-family:Segoe UI,system-ui,sans-serif\"><line x1=\"80\" y1=\"60\" x2=\"250\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"250\" y1=\"60\" x2=\"420\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"420\" y1=\"60\" x2=\"590\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><line x1=\"590\" y1=\"60\" x2=\"760\" y2=\"60\" stroke=\"#7d8bc4\" stroke-width=\"2.5\"/><rect x=\"21.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"80\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Cold aisle</text><rect x=\"191.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"250\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Server front</text><rect x=\"361.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"420\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">CPU and RAM</text><rect x=\"531.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/><text x=\"590\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Fans</text><rect x=\"701.0\" y=\"37.0\" width=\"118\" height=\"46\" rx=\"12\" fill=\"#12142e\" stroke=\"#f87171\" stroke-width=\"2.5\"/><text x=\"760\" y=\"65\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#eaf0ff\">Hot aisle</text><text x=\"420\" y=\"115\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#fde68a\">Cool air goes in the front and hot air goes out the back. Blocked air means overheating.</text></svg>"};
+var M=[
+["🧩","#22d3ee","Server Hardware Basics","Know every part before you fix it.",`CPU§The brain: runs all instructions
+RAM§Short-term memory for running programs
+Motherboard§Main board that joins all parts
+PSU§Turns wall power into server power
+Redundant PSU§Two PSUs: one can fail safely
+Fans§Move cool air through the server
+Heat sink§Pulls heat away from the CPU
+HDD§Spinning disk, big and cheap
+SSD§Flash disk, fast
+NVMe§Very fast SSD on PCIe
+RAID controller§Joins disks for speed or safety
+NIC§Network card
+HBA§Connects servers to storage network
+BMC§Small chip for remote control (iDRAC, iLO, IPMI)
+BIOS / UEFI§First software that starts the hardware
+CMOS battery§Keeps BIOS time and settings
+Backplane§Board where hot-swap disks plug in
+Rack unit (U)§1U is 4.45 cm of rack height
+PDU§Power strip made for racks
+UPS§Battery backup for power cuts`,"",""],
+["🏗️","#a78bfa","Install & Setup Steps","From box to working server. The diagram shows what happens at power on.",`1. Unbox and check parts§Compare with the packing list
+2. Mount rails in the rack§Install rails at the right U position
+3. Lift server into rack§Use two people or a lift
+4. Connect power cables§Plug each PSU into a different PDU
+5. Connect network cables§Label both ends of every cable
+6. Connect the BMC port§Use a separate management network
+7. Power on§Press power button and watch POST
+8. Enter BIOS / UEFI§Press F2, F10 or Del at boot
+9. Update firmware§Update BIOS, BMC, RAID and NIC
+10. Set boot mode§Choose UEFI and Secure Boot
+11. Enable virtualization§Turn on VT-x or AMD-V
+12. Set date and time§Use the correct timezone
+13. Create RAID§RAID 1 for OS, RAID 5 or 10 for data
+14. Set BMC IP and password§Change the default admin password
+15. Mount the OS ISO§Use virtual media or USB
+16. Install the OS§Follow installer and partition disks
+17. Install drivers and agents§Use vendor tools
+18. Run a burn-in test§Stress CPU, RAM and disk for hours
+19. Label and document§Asset tag, serial, IPs, rack position
+20. Add monitoring§Alerts for temperature, disk and power`,"D2",""],
+["🔍","#fbbf24","Hardware Check Commands","Linux commands that show hardware details and health.",`$ lscpu§CPU model, cores, speed
+$ lsmem§Memory blocks
+$ free -h§Memory used and free
+$ dmidecode -t system§Server make, model, serial
+$ dmidecode -t memory§RAM slots and sizes
+$ dmidecode -t bios§BIOS version
+$ dmidecode -t processor§CPU details
+$ lspci§List PCI cards
+$ lspci -vv§PCI card details
+$ lsusb§List USB devices
+$ lsblk§List disks
+$ lshw -short§Short hardware list
+$ sensors§Temperatures and fan speed
+$ smartctl -a /dev/sda§Disk health report
+$ smartctl -t short /dev/sda§Start a quick disk test
+$ nvme list§List NVMe drives
+$ nvme smart-log /dev/nvme0§NVMe health
+$ ipmitool chassis status§Power state through BMC
+$ ipmitool sdr§Sensor readings
+$ ipmitool sel list§BMC event log
+$ ipmitool sel clear§Clear the BMC event log
+$ ipmitool power status§Is the server on?
+$ ipmitool power on§Power on remotely
+$ ipmitool power cycle§Hard power cycle
+$ ipmitool mc info§BMC firmware info
+$ ipmitool lan print§BMC network settings
+$ dmesg -T | grep -i error§Kernel hardware errors
+$ journalctl -k -p err§Kernel errors this boot
+$ edac-util -v§Memory error counts
+$ cat /proc/cpuinfo§Raw CPU information
+$ ethtool eth0§NIC link status
+$ ethtool -i eth0§NIC driver and firmware`,"",""],
+["🧹","#34d399","Preventive Maintenance","Small habits that stop big failures.",`Clean dust from filters§Dust causes heat
+Check fan speed§Replace slow fans
+Check temperatures weekly§Room under 27 C, CPU under 80 C
+Update firmware yearly§Fix bugs and security holes
+Test backup power§Run a UPS test
+Replace UPS battery§Every 3 to 5 years
+Check SMART disk health§Replace disks before they fail
+Check RAID status§Rebuild degraded arrays
+Review BMC logs§Find silent errors
+Tighten cables§Loose cables cause random faults
+Keep spare parts§Spare disk, PSU, fan and RAM
+Check rack airflow§Cold aisle front, hot aisle back
+Use blanking panels§Stop hot air mixing
+Check humidity§Keep 40 to 60 percent
+Label everything§Fast fixes in emergencies`,"",""],
+["⚡","#f87171","Fix 1: Server Not Powering On","Follow the power from the wall to the board. The diagram shows the chain.",`Check the wall socket has power§Test with a lamp or tester
+Check the power cable is tight§Re-seat both ends
+Swap the power cable§The cable may be broken
+Plug into another outlet§Rule out a bad PDU or breaker
+Check breaker and PDU switch§Reset if tripped
+Check the UPS is on§UPS may be dead or overloaded
+Look at the PSU LED§Green is OK, off or amber is a fault
+Check both PSUs§One may fail silently
+Reseat the PSU§Pull out and push in firmly
+Swap with a known good PSU§Confirms a PSU fault
+Press power button for 5 seconds§Force a fresh start
+Remove cables and hold button 30 seconds§Drain leftover charge
+Wait 2 minutes, plug in again§Let standby power reset
+Check the front panel cable§Power button wire may be loose
+Test power from the BMC§Remote on may work when button fails
+$ ipmitool chassis power on§Try remote power on
+$ ipmitool chassis status§Read power fault flags
+Check the BMC event log§Look for power or thermal errors
+$ ipmitool sel list§Read the event log
+Check the chassis intrusion switch§Open lid can block start
+Close the top cover§Some servers need it closed
+Remove extra cards§A bad card can stop power on
+Remove extra disks§A bad backplane or disk can trip power
+Remove extra RAM§Leave one stick only
+Remove the 2nd CPU on dual servers§Test with one CPU
+Check the standby LED on the board§Off means no standby power
+Look for burnt smell or marks§Replace burnt parts
+Reset the CMOS jumper§Clears wrong BIOS settings
+Replace the CMOS battery§A weak battery gives odd faults
+Open a vendor support case§Share serial number and logs`,"D1","t"],
+["📺","#38bdf8","Fix 2: No Display, POST Fails, Beeps","Server turns on but nothing appears or it beeps.",`Check monitor power and input§Pick the correct HDMI or VGA input
+Swap the video cable§The cable may be bad
+Try the other video port§Front and rear ports differ
+Try another monitor§Rules out a screen fault
+Use the BMC remote console§See the screen without a monitor
+Wait 5 minutes after power on§Big RAM can train slowly
+Listen for beep codes§Count beeps and use the vendor chart
+Watch the diagnostic LEDs§An LED shows the failing part
+Read the LCD panel message§Dell and HPE show error text
+Remove all USB devices§A bad USB stops POST
+Reseat the RAM sticks§Push until clips click
+Boot with one RAM stick§Find the bad stick
+Try RAM in slot A1§First slot is required
+Clean RAM contacts with an eraser§Removes oxidation
+Reseat the CPU§Check for bent pins in the socket
+Check thermal paste and heat sink§A loose heat sink blocks start
+Reseat the GPU or riser§Loose cards stop POST
+Remove all add-on cards§Add back one by one
+Reset BIOS to defaults§Bad settings can block POST
+Reset CMOS with the jumper§Clears BIOS memory
+Re-flash BIOS from the BMC§Fixes a corrupt BIOS
+Switch to the backup BIOS§Many boards have a second BIOS
+Update BMC and BIOS firmware§Known bugs get fixed
+Check for bent socket pins§Needs repair or a new board
+Replace the motherboard§Last step after all tests`,"","t"],
+["🥾","#fb923c","Fix 3: Boot & OS Will Not Start","Hardware is fine but the OS does not load.",`Read the exact error message§It names the problem
+Check boot order in BIOS§The OS disk must be first
+Check UEFI vs Legacy mode§Must match how the OS was installed
+Check the disk is detected in BIOS§Not seen means cable or disk fault
+Remove USB or DVD§The server may boot the wrong media
+Boot the Linux rescue ISO§Fix without the broken OS
+$ lsblk§See if disks and partitions show
+$ blkid§Check UUIDs match fstab
+$ mount /dev/sda2 /mnt§Mount the root partition
+$ cat /mnt/etc/fstab§Look for a wrong UUID
+$ chroot /mnt§Work inside the broken system
+$ grub2-install /dev/sda§Reinstall GRUB (BIOS mode)
+$ grub2-mkconfig -o /boot/grub2/grub.cfg§Rebuild GRUB config
+$ dracut -f§Rebuild initramfs
+$ xfs_repair /dev/sda2§Repair XFS filesystem
+$ fsck -y /dev/sda2§Repair ext4 filesystem
+$ efibootmgr -v§See UEFI boot entries
+$ efibootmgr -o 0001,0000§Change UEFI boot order
+$ journalctl -xb§Read last boot errors
+$ journalctl -b -1§Read the previous boot
+Boot an older kernel from GRUB menu§The new kernel may be broken
+Add rd.break to the kernel line§Open an emergency shell
+$ touch /.autorelabel§Fix SELinux labels after repair
+Check if the disk is full§A full / can stop boot
+Restore from backup§Last option if the disk is lost`,"","t"],
+["🌡️","#f472b6","Fix 4: Overheating, Fans & Noise","Heat kills servers. The diagram shows the airflow path.",`$ sensors§Read temperatures
+$ ipmitool sdr type temperature§Temperatures from the BMC
+$ ipmitool sdr type fan§Fan speeds from the BMC
+Check room temperature§Keep 18 to 27 C
+Check the air conditioner§A failed AC heats the whole room
+Check cold and hot aisle§Cold air in front, hot air out back
+Clean the front dust filter§Blocked air means a hot server
+Clean fans and heat sinks§Use compressed air
+Check for missing blank panels§Empty slots leak hot air
+Check for cable clutter§Cables can block airflow
+Reseat the fan modules§A loose fan sends no speed signal
+Replace the noisy fan§Grinding noise means bearing failure
+Replace the failed fan§Amber fan LED shows which one
+Apply new thermal paste§Dry paste gives high CPU temperature
+Check heat sink screws§Tighten evenly
+Set the fan profile in BIOS or BMC§Use Performance mode
+Reduce CPU load§Find the heavy process
+$ top§See CPU hogs
+Check power capping settings§A wrong cap causes throttling
+$ dmesg | grep -i thermal§Look for throttling messages`,"D3","t"],
+["🧠","#2dd4bf","Fix 5: RAM Problems","Memory errors cause crashes, reboots and data damage.",`$ free -h§Is all RAM visible?
+$ dmidecode -t memory§Compare with installed sticks
+$ edac-util -v§Count correctable errors
+$ grep -i edac /var/log/messages§Memory error logs
+$ ipmitool sel list | grep -i mem§BMC memory events
+Look at the DIMM amber LED§It shows the failing slot
+Reseat the DIMM§Push until clips lock
+Move the DIMM to another slot§Slot or stick? Test both
+Test one stick at a time§Find the bad stick
+Run memtest86+§Run at least 2 passes
+Check speed matching§Mixed speeds lower the speed
+Check the populated slots rule§Follow the board manual
+Do not mix RDIMM and UDIMM§They are not compatible
+Check maximum RAM supported§CPU and board limit
+Update the BIOS§Fixes RAM compatibility
+Check memory mode§Mirroring or sparing reduces usable RAM
+Clean DIMM contacts§Use isopropyl alcohol
+Replace the bad DIMM§Warranty replacement from the vendor
+Clear memory errors in the BMC§Do this after the fix
+$ stress-ng --vm 4 --vm-bytes 80% -t 1h§Stress test memory for 1 hour`,"","t"],
+["🔥","#a78bfa","Fix 6: CPU, Crash & Random Reboot","Server restarts or freezes with no warning.",`$ lscpu§Are all cores present?
+$ dmesg -T | grep -i mce§Machine check errors
+$ ipmitool sel list | grep -i cpu§CPU events in the BMC
+$ grep MHz /proc/cpuinfo§Is the CPU stuck at low speed?
+Check CPU temperature§Over 90 C means throttling
+Check the CPU power cable§8-pin must be seated
+Update BIOS and microcode§Fixes known CPU bugs
+$ dnf update microcode_ctl§Update CPU microcode (RHEL)
+Check the kernel panic message§Read it on console or in kdump
+$ journalctl -b -1 -p err§Errors before the crash
+Enable kdump§Saves crash data for analysis
+$ systemctl enable --now kdump§Start kdump
+Swap the CPU to another socket§On dual servers test each CPU
+Reseat the CPU and check pins§Bent pins cause crashes
+Replace the faulty CPU§Warranty replacement`,"","t"],
+["💽","#fbbf24","Fix 7: Disk & RAID Problems","Slow, missing or failed disks and degraded arrays.",`$ lsblk§Is the disk visible?
+$ dmesg -T | grep -i "I/O error"§Disk read errors
+$ smartctl -H /dev/sda§Quick health result
+$ smartctl -a /dev/sda§Full SMART report
+$ smartctl -t long /dev/sda§Run a full disk test
+Check Reallocated_Sector_Count§More than 0 means the disk is dying
+Check the disk LED colour§Amber means a fault
+$ cat /proc/mdstat§Linux software RAID status
+$ mdadm --detail /dev/md0§RAID details
+$ mdadm /dev/md0 --fail /dev/sdb1§Mark the bad disk as failed
+$ mdadm /dev/md0 --remove /dev/sdb1§Remove the bad disk
+$ mdadm /dev/md0 --add /dev/sdc1§Add the new disk
+$ storcli /c0 show§Hardware RAID controller status
+$ storcli /c0/vall show§Virtual drive status
+$ storcli /c0/eall/sall show§All physical drives
+$ perccli /c0 show§Dell PERC status
+$ ssacli ctrl all show config§HPE Smart Array status
+Replace the failed disk (hot-swap)§Same size or larger
+Wait for the rebuild to finish§Do not remove other disks
+$ storcli /c0/e252/s1 show rebuild§Rebuild progress (use your enclosure and slot)
+Check the RAID battery or cache module§A bad battery disables write cache
+Check the backplane cable§A loose cable drops many disks
+Reseat the drive in its bay§Fixes poor contact
+Try the disk in another bay§Bay or disk problem?
+Check disk firmware§Update known bad firmware
+$ nvme smart-log /dev/nvme0§NVMe temperature and wear
+$ fsck -n /dev/sdb1§Check filesystem without changing it
+$ xfs_repair -n /dev/sdb1§Dry-run XFS check
+$ df -h§Is a disk full?
+$ df -i§Out of inodes?
+Restore data from backup§If the RAID has failed completely`,"","t"],
+["🔌","#34d399","Fix 8: PSU, Power & UPS","Unstable power gives random faults.",`Check PSU LED colours§Green is OK, amber is warning
+$ ipmitool sdr type "Power Supply"§PSU status from the BMC
+$ ipmitool sensor | grep -i volt§Voltage readings
+Check the input voltage§Must be in the PSU range
+Check for an overloaded circuit§Too many servers on one line
+Use separate PDUs for PSU A and B§Survives one PDU failure
+Check UPS load percentage§Keep below 80 percent
+Check UPS battery status§Replace old batteries
+Run a UPS self-test§Confirms backup time
+Check grounding and earthing§Bad earth gives random faults
+Replace the bad PSU (hot-swap)§Server keeps running on the second PSU
+Set PSU redundancy mode in the BMC§Active/active or hot spare
+Check power capping§A cap that is too low causes throttling
+Check cable type and rating§Use C13 or C19 as needed
+Install surge protection§Protects from power spikes`,"","t"],
+["🌐","#38bdf8","Fix 9: Network Card & Cabling","No link, slow link or dropping packets.",`$ ip link§Is the link up?
+$ ethtool eth0§Link speed, duplex and detected
+$ ethtool -S eth0§NIC error counters
+Check link LEDs on the NIC§No light means cable or port
+Swap the network cable§The cable may be damaged
+Try another switch port§Port or NIC problem?
+Check the SFP module§Reseat or replace the transceiver
+Check the fibre is clean§Dust on fibre causes loss
+Check speed and duplex match§Use auto on both ends
+$ dmesg | grep -i eth§NIC driver messages
+$ lspci | grep -i ethernet§Is the NIC detected?
+Update NIC firmware and driver§Fixes link flaps
+$ cat /proc/net/bonding/bond0§Check bonding status
+Check MTU matches§Same MTU on both ends
+Replace the faulty NIC§Warranty replacement`,"","t"],
+["🎛️","#fb923c","Fix 10: BMC / iDRAC / iLO","Remote management not working.",`Check the BMC network cable§Use the dedicated management port
+$ ipmitool lan print§Is the BMC IP configured?
+Ping the BMC IP§Test network reachability
+$ ipmitool lan set 1 ipaddr 10.0.0.50§Set the BMC IP
+$ ipmitool lan set 1 netmask 255.255.255.0§Set the netmask
+$ ipmitool lan set 1 defgw ipaddr 10.0.0.1§Set the gateway
+$ ipmitool user list 1§List BMC users
+$ ipmitool user set password 2 NewPass123§Reset the admin password
+$ ipmitool mc reset cold§Restart the BMC only
+Use the physical BMC reset pin§Last resort
+Try another browser for the web UI§Old Java or HTML5 issues
+Update BMC firmware§Fixes web UI bugs
+Check the BMC time§Wrong time breaks certificates
+$ ipmitool sel clear§Clear a full event log
+Check the licence for remote console§Some need an Enterprise licence`,"","t"],
+["🐢","#f472b6","Fix 11: Slow Server","Hardware is on but performance is bad.",`$ top§Find high CPU process
+$ free -h§Check for low memory
+$ vmstat 2 5§Look for swapping
+$ iostat -x 2 5§Check disk busy percent
+$ iotop§See which process uses the disk
+$ ss -s§Too many connections?
+$ sar -n DEV 1 5§Network throughput
+$ uptime§Compare load average with CPU count
+Check CPU throttling§Heat or power cap
+$ tuned-adm profile throughput-performance§Use a performance profile`,"","t"]
+];
+var n=0,tdone=false,out=document.getElementById("modules"),toc=document.getElementById("toc");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+M.forEach(function(m,i){
+ var tr=m[6]==="t";if(tr&&!tdone){n=0;tdone=true}
+ var d=el("details","module");d.id="m"+(i+1);d.style.setProperty("--c",m[1]);d.open=i<1;
+ var s=el("summary");var rows=m[4].split("\n");
+ s.appendChild(el("span","module-icon",m[0]));s.appendChild(el("span","module-title",(i+1)+". "+m[2]));s.appendChild(el("span","module-count",rows.length+(tr?" steps":" items")));s.appendChild(el("span","chevron","＋"));d.appendChild(s);
+ var b=el("div","module-body");b.appendChild(el("p","module-intro",m[3]));
+ if(m[5]&&D[m[5]]){var f=el("figure","diagram");f.innerHTML=D[m[5]];b.appendChild(f)}
+ rows.forEach(function(r){var p=r.split("§");n++;var t=el("div","cmd");t.appendChild(el("b",null,n));
+  var isCmd=p[0].indexOf("$ ")===0,txt=isCmd?p[0].slice(2):p[0];
+  var c=el(isCmd?"code":"span",isCmd?null:"act",txt);t.appendChild(c);t.appendChild(el("em",null,p[1]));
+  if(isCmd){var bt=el("button","copy","Copy");bt.type="button";
+  bt.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy"},1500)})}};
+  t.appendChild(bt)}
+  b.appendChild(t)});
+ d.appendChild(b);out.appendChild(d);
+ var a=el("a",null,m[2]);a.href="#m"+(i+1);a.style.setProperty("--c",m[1]);a.insertBefore(el("i"),a.firstChild);toc.appendChild(a);
+ a.onclick=function(){d.open=true};
+});
+document.getElementById("find").addEventListener("input",function(){
+ var q=this.value.toLowerCase();
+ document.querySelectorAll(".module").forEach(function(d){var any=false;
+  d.querySelectorAll(".cmd").forEach(function(r){var h=!q||r.textContent.toLowerCase().indexOf(q)>-1;r.style.display=h?"":"none";if(h)any=true});
+  d.style.display=any?"":"none";if(q&&any)d.open=true});
+});
+var tg=document.querySelector(".menu-toggle"),nv=document.querySelector(".main-nav");
+tg.onclick=function(){var o=nv.classList.toggle("open");tg.setAttribute("aria-expanded",o)};
+document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
