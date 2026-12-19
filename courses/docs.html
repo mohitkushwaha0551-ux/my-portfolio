@@ -1,21 +1,142 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A structured reference library for command explanations, configuration notes, diagrams and operational runbooks."><meta name="theme-color" content="#07111f"><title>Technical Documentation | Cybertech Learning</title>
-<link rel="icon" href="../assets/images/favicon.svg"><link rel="stylesheet" href="../assets/css/style.css"></head>
-<body id="top">
-<header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>IT INFRASTRUCTURE ACADEMY</small></span></a>
-  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="main-nav"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="index.html#paths">Learning Paths</a><a class="nav-link " href="courses/labs.html">Practical Labs</a><a class="nav-link " href="about.html">About</a><a class="nav-cta" href="index.html#paths">Start learning <span>↗</span></a></nav>
-</header><main>
-<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#paths">← All learning paths</a><span class="eyebrow">Guides • Checklists • Glossary</span><div class="course-title-row"><span class="course-icon large">▤</span><div><h1>Technical Documentation</h1><p>A structured reference library for command explanations, configuration notes, diagrams and operational runbooks.</p></div></div><div class="page-meta"><span>◈ Reference library</span><span>▤ 3 modules</span><span>✓ Self-paced curriculum</span></div></div></section>
-<section class="content-layout"><aside class="course-sidebar"><div class="sidebar-sticky"><span class="eyebrow">IN THIS PATH</span><h3>Curriculum</h3><p>Open a module to explore its topics.</p><div class="progress-box"><div class="progress-head"><span>My topic progress</span><b class="progress-value">0%</b></div><div class="progress-track"><i class="progress-fill"></i></div><small>Progress is saved in this browser.</small></div><a class="side-link" href="../courses/labs.html">Go to practical labs ↗</a></div></aside>
-<div class="curriculum"><div class="curriculum-head"><div><span class="eyebrow">STRUCTURED CURRICULUM</span><h2>Learn step by step.</h2></div><button class="outline-button mark-all">Mark all topics complete</button></div><details class="module" open><summary><span class="module-num">01</span><span class="module-title">Command Reference</span><span class="module-count">4 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Linux command syntax and safe usage</li><li>Common options and practical examples</li><li>Expected output and verification</li><li>Common errors and troubleshooting notes</li></ul></div></details><details class="module" open><summary><span class="module-num">02</span><span class="module-title">Configuration Guides</span><span class="module-count">5 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Service configuration walkthroughs</li><li>Network configuration examples</li><li>Storage and filesystem reference</li><li>Ansible playbook patterns</li><li>Server maintenance checklists</li></ul></div></details><details class="module" open><summary><span class="module-num">03</span><span class="module-title">Professional Operations</span><span class="module-count">5 TOPICS</span><span class="chevron">＋</span></summary><div class="module-body"><p class="module-intro">Study each topic, practise it in a safe lab and record what you learned.</p><ul><li>Change plan and rollback template</li><li>Incident report structure</li><li>Root-cause analysis outline</li><li>Server build documentation</li><li>Hardware inventory and handover notes</li></ul></div></details>
-<div class="next-step"><span class="eyebrow">KEEP BUILDING</span><h3>Knowledge becomes skill through practice.</h3><p>Set up a disposable lab, make one change at a time, verify the outcome and document your findings.</p><a class="button button-primary" href="../courses/labs.html">Open practical labs ↗</a></div>
-</div></section></main>
-<footer class="footer">
- <div class="footer-top"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">CL<span>✦</span></span><span>CYBERTECH <b>LEARNING</b><small>LEARN. BUILD. MASTER.</small></span></a><p>Independent, self-paced technical learning for curious minds and future infrastructure professionals.</p></div>
- <div><h4>Explore</h4><a href="courses/linux.html">Linux & RHCSA</a><a href="courses/ansible.html">Ansible</a><a href="courses/networking.html">Networking</a><a href="courses/hardware.html">Hardware</a></div>
- <div><h4>Resources</h4><a href="courses/labs.html">Practical labs</a><a href="courses/docs.html">Documentation</a><a href="about.html">About the platform</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
- <div class="footer-bottom"><span>© <span id="year"></span> Cybertech Learning</span><span>Built for learning • No paid course claims</span><a href="#top">Back to top ↑</a></div>
-</footer><script src="../assets/js/config.js"></script><script src="../assets/js/app.js"></script></body></html>
+<meta name="description" content="RHCSA technical documentation: every command explained step by step with usage examples and troubleshooting for users, SSH, storage, networking, firewalld, SELinux, containers and more."><meta name="theme-color" content="#0a0b1e"><title>RHCSA Technical Documentation | Cybertech Learning</title>
+<link rel="icon" href="../assets/images/favicon.svg"><link rel="stylesheet" href="../assets/css/style.css">
+<style>:root{--bg:#0a0b1e;--card:#12142e;--tx:#eaf0ff;--mu:#a9b2d6;--ln:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#050816}
+body{margin:0;font:16px/1.7 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:transparent;position:relative}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 20%,#22d3eeaa,transparent 70%),radial-gradient(38% 35% at 85% 15%,#a855f7bb,transparent 70%),radial-gradient(40% 40% at 75% 80%,#f43f5e88,transparent 70%),radial-gradient(35% 35% at 10% 85%,#fbbf2466,transparent 70%);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(4%,-4%) rotate(8deg) scale(1.15)}}
+@keyframes flow{to{background-position:300% 0}}@keyframes bob{50%{transform:translateY(-14px)}}
+::selection{background:#f43f5e;color:#fff}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-thumb{background:linear-gradient(#22d3ee,#a855f7,#f43f5e);border-radius:9px}
+a{color:inherit;text-decoration:none}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;background:#050816b3;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#22d3ee,#a855f7,#f43f5e,#fbbf24) 1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#a855f7,#f43f5e);font-size:.9rem;color:#fff;box-shadow:0 0 28px #a855f7aa;transition:transform .4s}.brand:hover .brand-mark{transform:rotate(-10deg) scale(1.12)}
+.brand b{background:linear-gradient(90deg,#22d3ee,#a855f7,#f43f5e);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{display:block;font-size:.62rem;color:var(--mu);font-weight:500}
+.main-nav{display:flex;gap:6px}.main-nav a{padding:8px 14px;border-radius:99px;color:var(--mu);font-size:.95rem;transition:all .25s}.main-nav a:hover{color:#fff;background:#ffffff1f;transform:translateY(-2px)}
+.main-nav .nav-cta{color:#fff;font-weight:800;background:linear-gradient(90deg,#22d3ee,#a855f7,#f43f5e,#22d3ee);background-size:250% 100%;box-shadow:0 10px 34px #a855f788;animation:flow 5s linear infinite}
+.menu-toggle{display:none;background:none;border:1px solid var(--ln);color:#fff;border-radius:10px;font-size:1.2rem;padding:6px 12px}
+.page-hero{padding:50px 5vw 36px;border-bottom:1px solid var(--ln)}.page-hero-inner{max-width:1200px;margin:auto}
+.back-link{color:var(--mu);font-size:.9rem}.eyebrow{display:inline-block;margin:16px 0 8px;padding:4px 14px;border-radius:99px;font-size:.85rem;font-weight:600;color:#fbbf24;background:#06b6d422;border:1px solid #06b6d455;letter-spacing:.16em}
+.title-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.course-icon{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#22d3ee,#a855f7);box-shadow:0 10px 40px #a855f755;animation:bob 4s ease-in-out infinite}
+h1{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;background:linear-gradient(90deg,#67e8f9,#c084fc,#fb7185,#fbbf24);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+.title-row p{margin:8px 0 0;max-width:740px;color:var(--mu);font-size:1.1rem}
+.page-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.page-meta span{padding:6px 14px;border-radius:10px;background:#ffffff10;border:1px solid var(--ln);font-size:.9rem}
+.content-layout{max-width:1200px;margin:auto;padding:32px 5vw 60px;display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start}
+.side{position:sticky;top:88px;padding:18px;border-radius:18px;backdrop-filter:blur(10px);background:linear-gradient(135deg,#22d3ee26,#a855f726,#f43f5e1f);border:1px solid #ffffff2e}
+.side h3{margin:0 0 10px}.toc{display:grid;gap:2px;max-height:65vh;overflow:auto}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:.9rem;color:var(--mu)}.toc a:hover{background:#ffffff12;color:#fff}.toc i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.side-link{display:block;margin-top:14px;color:#67e8f9;font-weight:600}
+.howto{margin-bottom:22px;padding:20px;border-radius:18px;backdrop-filter:blur(10px);background:linear-gradient(135deg,#22d3ee26,#a855f726,#f43f5e1f);border:1px solid #ffffff2e}
+.howto h2{margin:0 0 6px}.howto p{margin:6px 0;color:#d5def8}
+.module{margin-bottom:16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card) 60%);scroll-margin-top:90px;backdrop-filter:blur(6px);transition:transform .3s,box-shadow .3s}
+.module:hover{transform:translateY(-3px);box-shadow:0 16px 44px color-mix(in srgb,var(--c) 40%,transparent)}
+.module summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none}.module summary::-webkit-details-marker{display:none}
+.module-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;font-size:1.5rem;background:var(--c)}
+.module-title{flex:1;font-size:1.2rem;font-weight:700}.module-count{font-size:.78rem;padding:3px 10px;border-radius:99px;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.chevron{font-size:1.3rem;color:var(--c);transition:transform .2s}.module[open] .chevron{transform:rotate(45deg)}
+.module-body{padding:0 18px 20px}.module-intro{margin:0 0 14px;color:var(--mu)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.copy{cursor:pointer;font-size:.75rem;padding:3px 10px;border-radius:8px;border:1px solid var(--ln);background:#ffffff18;color:#fff}.copy:hover{background:var(--c);color:#0a0b1e}
+#find{width:100%;margin-top:10px;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:#05060f;color:#fff;font:inherit}
+.cmd{display:grid;grid-template-columns:34px minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;margin-bottom:6px;border-radius:10px;background:#ffffff09;transition:transform .2s,background .2s,box-shadow .2s}
+.cmd:hover{background:#ffffff15;transform:translateX(6px);box-shadow:inset 3px 0 0 var(--c)}.cmd b{display:block;text-align:center;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.78rem}
+.cmd code{padding:5px 10px;border-radius:8px;background:#05060f;color:#d8e2ff;font-size:.84rem;white-space:pre;overflow-x:auto}
+.cmd em{font-style:normal;color:#cfd8f6;font-size:.92rem}
+.next-step{margin-top:26px;padding:28px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#0e7490aa,#6d28d9aa,#be123caa);border:1px solid var(--ln)}
+.next-step h3{margin:0 0 6px;font-size:1.5rem}.button{display:inline-block;margin-top:8px;padding:12px 26px;border-radius:99px;font-weight:700;color:#fff;background:linear-gradient(90deg,#22d3ee,#a855f7,#f43f5e,#22d3ee);background-size:250% 100%;animation:flow 5s linear infinite}
+.footer{padding:40px 5vw 24px;background:#04061a;border-top:2px solid transparent;border-image:linear-gradient(90deg,#22d3ee,#a855f7,#f43f5e,#fbbf24) 1}.footer-top{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer p{color:var(--mu);max-width:420px;font-size:.92rem}.footer h4{margin:0 0 10px;color:#67e8f9}.footer-top a:not(.brand){display:block;color:var(--mu);padding:3px 0}.footer-top a:not(.brand):hover{color:#fbbf24}
+.footer-bottom{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mu);font-size:.85rem}
+@media(max-width:900px){.content-layout,.footer-top{grid-template-columns:1fr}.side{position:static}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:5vw;right:5vw;top:64px;flex-direction:column;padding:12px;border-radius:16px;background:#12142e;border:1px solid var(--ln)}.main-nav.open{display:flex}.module-count{display:none}}
+@media(max-width:700px){.cmd{grid-template-columns:34px 1fr auto}.cmd em{grid-column:2/4}}
+
+.topic{margin-bottom:14px;padding:16px 18px;border-radius:14px;background:#ffffff0a;border-left:4px solid var(--c)}
+.topic h4{margin:0 0 4px;font-size:1.08rem}.topic h4 span{display:inline-block;min-width:38px;margin-right:8px;padding:0 8px;border-radius:8px;background:var(--c);color:#0a0b1e;font-size:.85rem;text-align:center}
+.topic p{margin:0 0 10px;color:#cfd8f6}
+.code{position:relative}.code pre{margin:0;padding:14px;padding-right:70px;border-radius:10px;background:#05060f;border:1px solid var(--ln);overflow-x:auto;font-size:.84rem;line-height:1.6;color:#d8e2ff}
+.code .copy{position:absolute;top:6px;right:6px}
+.fix{margin-top:12px;padding:12px 16px;border-radius:12px;background:#f43f5e14;border:1px solid #f43f5e55}
+.fix b.h{color:#fb7185;display:block;margin-bottom:4px}.fix ul{margin:0;padding-left:20px}.fix li{margin:4px 0;color:#e6ebff;font-size:.93rem}.fix li b{color:#fda4af}
+</style></head><body>
+<header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">CT</span><span><b>Cybertech</b><small>Learning</small></span></a>
+<button class="menu-toggle" aria-label="Menu">☰</button>
+<nav class="main-nav"><a href="../index.html">Home</a><a href="../index.html#courses">Courses</a><a href="../index.html#labs">Labs</a><a class="nav-cta" href="../index.html#courses">Start Learning</a></nav></header>
+<section class="page-hero"><div class="page-hero-inner"><a class="back-link" href="../index.html#courses">← All courses</a><br><span class="eyebrow">Technical Documentation</span>
+<div class="title-row"><div class="course-icon">📘</div><div><h1>RHCSA Technical Documentation</h1><p>RHCSA ke har important command ka use, step-by-step process aur troubleshooting, ek hi jagah. Padhein, command chalayein aur galti hone par fix dekhein.</p></div></div>
+<div class="page-meta"><span>📚 16 modules</span><span>🧩 64 topics</span><span>👣 Step-by-step</span><span>🛠️ Troubleshooting</span><span>🎩 RHEL 9</span></div></div></section>
+<div class="content-layout"><aside class="side"><h3>Modules</h3><input id="find" type="search" placeholder="Search topics or commands..."><nav class="toc"><a href="#m1" style="--c:#22d3ee"><i></i>Shell, Help &amp; Text Tools</a><a href="#m2" style="--c:#f43f5e"><i></i>Files, Links &amp; Archives</a><a href="#m3" style="--c:#a855f7"><i></i>Users, Groups &amp; sudo</a><a href="#m4" style="--c:#34d399"><i></i>Permissions &amp; ACL</a><a href="#m5" style="--c:#fbbf24"><i></i>SSH &amp; Remote Access</a><a href="#m6" style="--c:#f472b6"><i></i>Package Management (dnf &amp; rpm)</a><a href="#m7" style="--c:#60a5fa"><i></i>Services, Targets &amp; Boot</a><a href="#m8" style="--c:#fb923c"><i></i>Processes, Scheduling &amp; tuned</a><a href="#m9" style="--c:#22d3ee"><i></i>Storage: Partitions, LVM &amp; Swap</a><a href="#m10" style="--c:#f43f5e"><i></i>Filesystems, fstab, NFS &amp; autofs</a><a href="#m11" style="--c:#a855f7"><i></i>Networking (nmcli, hostname, DNS)</a><a href="#m12" style="--c:#34d399"><i></i>Firewalld</a><a href="#m13" style="--c:#fbbf24"><i></i>SELinux</a><a href="#m14" style="--c:#f472b6"><i></i>Logs, Time &amp; Diagnostics</a><a href="#m15" style="--c:#60a5fa"><i></i>Containers (Podman)</a><a href="#m16" style="--c:#fb923c"><i></i>Exam Troubleshooting Method &amp; Checklist</a></nav><a class="side-link" href="../index.html#courses">← Back to courses</a></aside>
+<main><div class="howto"><h2>Documentation kaise padhein</h2><p>Har topic me 3 cheezein hain: <b>1) kya aur kyun</b>, <b>2) step-by-step commands</b> (# wali lines comments hain jo batati hain ki command kya karta hai), <b>3) 🛠️ Troubleshooting</b>: problem → fix.</p><p>Kisi bhi command ko search box se dhoondhein, aur Copy button se terminal me paste karein. Practice ke liye <a href="rhcsa-practical-lab.html" style="color:#67e8f9;font-weight:700">RHCSA Practical Lab</a> dekhein.</p><p>⚠️ IP, disk naam (sdb), user aur hostnames apne lab ke hisaab se badlein. Sirf lab VM par chalayein.</p></div>
+<details class="module" id="m1" style="--c:#22d3ee" open><summary><span class="module-icon">📘</span><span class="module-title">Shell, Help &amp; Text Tools</span><span class="module-count">4 topics</span><span class="chevron">+</span></summary><div class="module-body"><p class="module-intro">Exam me internet nahi hota. Man pages, redirection aur text tools sabse pehle seekhein.</p><div class="topic"><h4><span>1.1</span>Manual aur help system</h4><p>Kisi bhi command ka use, options aur examples offline dekhne ka tareeka.</p><div class="code"><pre><code># Step 1: keyword se command dhoondhein
+man -k &quot;password&quot;
+# Step 2: section number ke saath exact page kholein
+man 5 passwd
+# Step 3: man database banayein (search na chale to)
+sudo mandb
+# Step 4: package ki documentation aur examples
+ls /usr/share/doc | head</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>man: nothing appropriate</b> → sudo dnf install -y man-db man-pages, phir sudo mandb</li><li><b>command not found</b> → dnf provides */commandname se package dhoondhein</li></ul></div></div><div class="topic"><h4><span>1.2</span>Redirection aur pipes</h4><p>Output ko file me bhejna, errors alag karna aur commands ko jodna.</p><div class="code"><pre><code># stdout file me (overwrite)
+ls /etc &gt; list.txt
+# append karna
+echo &quot;done&quot; &gt;&gt; list.txt
+# sirf errors alag file me
+find / -name x 2&gt; errors.txt
+# stdout + stderr dono
+command &amp;&gt; all.txt
+# pipe: ek command ka output doosre me
+ps aux | grep sshd | wc -l
+# screen par bhi aur file me bhi
+ls | tee out.txt</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>Permission denied on &gt; file</b> → redirect shell karta hai, sudo nahi. Use: echo x | sudo tee /etc/file</li></ul></div></div><div class="topic"><h4><span>1.3</span>grep, sed aur awk</h4><p>Log aur config files me text dhoondhna aur badalna.</p><div class="code"><pre><code># Step 1: pattern dhoondhein (case ignore)
+grep -i &quot;error&quot; /var/log/messages
+# Step 2: recursive search with line number
+grep -rn &quot;PermitRoot&quot; /etc/ssh/
+# Step 3: comments aur blank lines hatakar config dekhein
+grep -v &#x27;^#&#x27; /etc/ssh/sshd_config | grep -v &#x27;^$&#x27;
+# Step 4: text replace (backup ke saath)
+sed -i.bak &#x27;s/old/new/g&#x27; file.conf
+# Step 5: column nikalna
+awk -F: &#x27;{print $1,$3}&#x27; /etc/passwd</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>sed ne file nahi badli</b> → -i flag lagayein, aur pattern ka spelling check karein</li></ul></div></div><div class="topic"><h4><span>1.4</span>vim essentials</h4><p>RHCSA me config files vim se edit karni padti hain.</p><div class="code"><pre><code># Step 1: file kholein
+vim file.conf
+# i = insert mode, Esc = normal mode
+# :wq save aur exit, :q! bina save exit
+# /text search, n agla match
+# dd line delete, yy copy, p paste, u undo
+# :set number  line numbers dikhao
+# Read-only file force save karne ke liye:
+# :w !sudo tee %</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>E45 readonly option set</b> → sudo vim file, ya :w !sudo tee % use karein</li><li><b>Swap file warning</b> → file kisi aur session me khuli hai. Check karke .swp delete karein</li></ul></div></div></div></details><details class="module" id="m2" style="--c:#f43f5e"><summary><span class="module-icon">📁</span><span class="module-title">Files, Links &amp; Archives</span><span class="module-count">4 topics</span><span class="chevron">+</span></summary><div class="module-body"><p class="module-intro">File system me navigate karna, copy/move, links, search aur backup.</p><div class="topic"><h4><span>2.1</span>Navigation aur listing</h4><p>Directory structure dekhna aur file details nikalna.</p><div class="code"><pre><code># Step 1: abhi kahan hain
+pwd
+# Step 2: detailed listing (hidden files ke saath)
+ls -lah
+# Step 3: pichli directory par wapas
+cd -
+# Step 4: file ki poori details
+stat /etc/passwd</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>No such file or directory</b> → path aur spelling check karein, ls -ld /parent se parent dekhein</li></ul></div></div><div class="topic"><h4><span>2.2</span>Copy, move, delete aur links</h4><p>File operations aur symbolic/hard links ka fark.</p><div class="code"><pre><code># Copy (permissions ke saath)
+cp -a /etc/hosts /tmp/hosts.bak
+# Move / rename
+mv old.txt new.txt
+# Delete (dhyan se)
+rm -rf /tmp/testdir
+# Symbolic link (shortcut)
+ln -s /var/www/html /web
+# Hard link (same inode)
+ln file.txt file.hard
+# Link ka asli target
+readlink -f /web</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>cp: omitting directory</b> → directory ke liye -r ya -a lagayein</li><li><b>Broken symlink (red)</b> → ls -l link se target dekhein, absolute path se dobara banayein</li></ul></div></div><div class="topic"><h4><span>2.3</span>find aur locate</h4><p>System me file, user ya size ke hisaab se dhoondhna.</p><div class="code"><pre><code># naam se
+find /etc -name &quot;*.conf&quot; -type f
+# kisi user ki files
+find / -user alice 2&gt;/dev/null
+# 100 MB se badi files
+find / -size +100M 2&gt;/dev/null
+# pichle 1 din me badli files
+find /var -mtime -1
+# milne par command chalana
+find /home -name &quot;*.log&quot; -exec ls -l {} \;
+# fast search
+sudo updatedb &amp;&amp; locate sshd_config</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>locate: no such database</b> → sudo dnf install -y mlocate, phir sudo updatedb</li></ul></div></div><div class="topic"><h4><span>2.4</span>tar aur compression</h4><p>Backup banana aur restore karna.</p><div class="code"><pre><code># Step 1: gzip archive banayein
+tar -czvf backup.tar.gz /etc
+# Step 2: contents dekhein
+tar -tf backup.tar.gz
+# Step 3: kisi folder me extract karein
+sudo mkdir -p /restore &amp;&amp; sudo tar -xzvf backup.tar.gz -C /restore
+# bzip2 / xz
+tar -cjvf b.tar.bz2 dir ; tar -cJvf b.tar.xz dir</code></pre><button class="copy" type="button">Copy</button></div><div class="fix"><b class="h">🛠️ Troubleshooting</b><ul><li><b>Removing leading &#x27;/&#x27; from member names</b> → sirf warning hai, error nahi</li><li><b>not in gzip format</b> → file backup.tar.gz se type pata karein aur sahi flag (j/J) use karein</li></ul></div></div></div></details><details class="module" id="m3" style="--c:#a855f7"><summary><span class="module-icon">👤</span><span class="module-title">Users, Groups &amp; sudo</span><span class="module-count">4 topics</span><span class="chevron">+</span></summary><div class="module-body"><p class="module-intro">Account banana, badalna, group access aur sudo policy.</p><div class="topic"><h4><span>3.1</span>User banana</h4><p>Naya user, password aur custom UID/home.</p><div class="code">
